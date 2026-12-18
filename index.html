@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0B0E11" />
-  <title>HarCheck v1.0 — Position Checker 4-TF 172c</title>
+  <title>HarCheck v2.0 — Position Checker 4-TF 172c</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,58 +40,27 @@
     };
   </script>
   <style>
-    * {
-      -webkit-tap-highlight-color: transparent;
-      box-sizing: border-box;
-    }
-    html, body {
-      background-color: #0B0E11;
-      color: #EAECEF;
-      font-family: 'Inter', system-ui, sans-serif;
-      overflow-x: hidden;
-      margin: 0;
-      padding: 0;
-    }
-    .font-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-variant-numeric: tabular-nums;
-    }
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    html, body { background-color: #0B0E11; color: #EAECEF; font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; margin: 0; padding: 0; }
+    .font-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: #0B0E11; }
     ::-webkit-scrollbar-thumb { background: #2B3139; border-radius: 9999px; }
-    .chart-canvas-wrap {
-      position: relative;
-      width: 100%;
-      height: 430px;
-      background: #161A1E;
-      border-radius: 0.75rem;
-      overflow: hidden;
-    }
-    @media (min-width: 768px) {
-      .chart-canvas-wrap { height: 460px; }
-    }
-    .chart-canvas-wrap canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
-    }
+    .chart-canvas-wrap { position: relative; width: 100%; height: 430px; background: #161A1E; border-radius: 0.75rem; overflow: hidden; }
+    @media (min-width: 768px) { .chart-canvas-wrap { height: 460px; } }
+    .chart-canvas-wrap canvas { display: block; width: 100%; height: 100%; }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.85); } }
     .live-dot { animation: pulseDot 1.5s infinite ease-in-out; }
   </style>
 </head>
 <body class="min-h-screen bg-hc-bg text-hc-text antialiased selection:bg-hc-cyan selection:text-black">
 
-  <!-- Toast Banner Container -->
   <div id="toastContainer" class="fixed top-3 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
 
-  <!-- Top Sticky Header -->
+  <!-- Header -->
   <header class="sticky top-0 z-40 bg-hc-bg/95 backdrop-blur-md border-b border-hc-border shadow-xl shadow-black/40">
     <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5">
       <div class="flex items-center justify-between gap-2">
-        <!-- Brand & Connection Status -->
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-8 h-8 rounded-lg bg-hc-cyan/20 border border-hc-cyan/60 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 text-hc-cyan" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -101,7 +70,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
               <h1 class="text-sm sm:text-base font-black tracking-tight text-white truncate">HarCheck</h1>
-              <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-hc-cyan text-black">v1.0</span>
+              <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-hc-cyan text-black">v2.0</span>
             </div>
             <div class="flex items-center gap-1.5 text-[11px]">
               <span id="connDot" class="w-2 h-2 rounded-full bg-hc-green live-dot"></span>
@@ -110,7 +79,6 @@
           </div>
         </div>
 
-        <!-- Right Controls -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <div class="px-2.5 py-1.5 rounded-lg bg-hc-card border border-hc-border flex items-center gap-1.5">
             <span class="w-1.5 h-1.5 rounded-full bg-hc-cyan live-dot"></span>
@@ -128,14 +96,13 @@
         </div>
       </div>
 
-      <!-- Coin Selector Strip + Live Ticker Bar -->
+      <!-- Coin Selector Strip + Live Ticker -->
       <div class="mt-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 pt-2 border-t border-hc-border/80">
         <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 pt-2">
           <div id="pairPills" class="flex items-center gap-2 shrink-0"></div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="btnToggleAddCoin" type="button" onclick="toggleInlineAddCoin()" class="px-2.5 py-1.5 rounded-lg bg-hc-elevated hover:bg-hc-border border border-dashed border-hc-cyan/70 text-hc-cyan text-xs font-extrabold transition flex items-center gap-1 active:scale-95">
-              <span>+</span>
-              <span>Tambah Koin</span>
+              <span>+</span><span>Tambah Koin</span>
             </button>
             <div id="inlineAddCoinBox" class="hidden flex items-center gap-1 bg-hc-card border border-hc-cyan/70 rounded-lg p-1 shadow-lg">
               <input id="inlineCoinInput" type="text" placeholder="DOGE / SUI..." onkeydown="if(event.key==='Enter') submitInlineAddCoin()" class="w-24 sm:w-28 px-2 py-1 rounded bg-hc-bg border border-hc-border text-xs font-num uppercase text-white focus:outline-none focus:border-hc-cyan" />
@@ -166,10 +133,9 @@
     </div>
   </header>
 
-  <!-- Main Content -->
   <main class="max-w-7xl mx-auto px-3 sm:px-5 py-4 pb-20 space-y-4">
 
-    <!-- PANEL INPUT POSISI FLOATING + TOMBOL GASKAN CEK -->
+    <!-- PANEL INPUT POSISI FLOATING + DAFTAR POSISI TERSIMPAN -->
     <section class="bg-hc-card border border-hc-border rounded-2xl p-3.5 sm:p-4 shadow-lg space-y-3.5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-hc-border pb-2.5">
         <div class="flex flex-wrap items-center gap-2">
@@ -177,12 +143,22 @@
           <span id="posCoinBadge" class="text-[11px] font-num font-black px-2 py-0.5 rounded bg-hc-gold text-black">ETHUSDT</span>
           <span id="floatingStatusBadge" class="text-[11px] font-num font-extrabold px-2 py-0.5 rounded bg-hc-elevated text-slate-300 border border-hc-border">Belum ada Entry</span>
         </div>
-        <button type="button" onclick="clearCurrentPosition()" class="text-[11px] font-bold text-slate-400 hover:text-hc-red transition self-start sm:self-auto">
-          🗑 Hapus Input Posisi
+        <button type="button" onclick="resetFormInputs()" class="text-[11px] font-bold text-slate-400 hover:text-hc-red transition self-start sm:self-auto">
+          ↻ Kosongkan Form
         </button>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+      <!-- DAFTAR POSISI TERSIMPAN (MULTI-POSISI PER KOIN DENGAN TOMBOL X) -->
+      <div id="savedPositionsWrap" class="space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-hc-sub">Posisi Tersimpan (<span id="savedCountLabel">0</span>) — klik untuk cek, klik × untuk hapus</span>
+        </div>
+        <div id="savedPositionsList" class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] text-slate-500 italic">Belum ada posisi disimpan untuk koin ini.</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-1">
         <!-- Direction -->
         <div>
           <label class="text-[10px] font-bold uppercase tracking-wider text-hc-sub block mb-1">Arah Posisi</label>
@@ -198,38 +174,42 @@
           <input id="posEntry" type="number" step="any" placeholder="cth: 2450.5" oninput="handlePositionInput()" class="w-full px-3 py-2 rounded-xl bg-hc-bg border border-hc-border text-xs font-num font-bold text-white focus:outline-none focus:border-hc-cyan" />
         </div>
 
+        <!-- Size in COINS (Not USDT!) -->
+        <div>
+          <label for="posSize" class="text-[10px] font-bold uppercase tracking-wider text-hc-gold block mb-1">Size (<span id="posSizeUnit">ETH</span>) *</label>
+          <input id="posSize" type="number" step="any" placeholder="cth: 0.5" oninput="handlePositionInput()" class="w-full px-3 py-2 rounded-xl bg-hc-bg border border-hc-gold/60 text-xs font-num font-bold text-hc-gold focus:outline-none focus:border-hc-gold" />
+        </div>
+
         <!-- TP Price -->
         <div>
-          <label for="posTp" class="text-[10px] font-bold uppercase tracking-wider text-hc-sub block mb-1">Target TP (Opsional)</label>
-          <input id="posTp" type="number" step="any" placeholder="cth: 2520" oninput="handlePositionInput()" class="w-full px-3 py-2 rounded-xl bg-hc-bg border border-hc-border text-xs font-num font-bold text-hc-green focus:outline-none focus:border-hc-green" />
+          <label for="posTp" class="text-[10px] font-bold uppercase tracking-wider text-hc-sub block mb-1">Target TP</label>
+          <input id="posTp" type="number" step="any" placeholder="opsional" oninput="handlePositionInput()" class="w-full px-3 py-2 rounded-xl bg-hc-bg border border-hc-border text-xs font-num font-bold text-hc-green focus:outline-none focus:border-hc-green" />
         </div>
 
         <!-- SL Price -->
         <div>
-          <label for="posSl" class="text-[10px] font-bold uppercase tracking-wider text-hc-sub block mb-1">Stop Loss (Opsional)</label>
-          <input id="posSl" type="number" step="any" placeholder="cth: 2410" oninput="handlePositionInput()" class="w-full px-3 py-2 rounded-xl bg-hc-bg border border-hc-border text-xs font-num font-bold text-hc-red focus:outline-none focus:border-hc-red" />
+          <label for="posSl" class="text-[10px] font-bold uppercase tracking-wider text-hc-sub block mb-1">Stop Loss</label>
+          <input id="posSl" type="number" step="any" placeholder="opsional" oninput="handlePositionInput()" class="w-full px-3 py-2 rounded-xl bg-hc-bg border border-hc-border text-xs font-num font-bold text-hc-red focus:outline-none focus:border-hc-red" />
         </div>
 
         <!-- Leverage -->
         <div>
           <label for="posLev" class="text-[10px] font-bold uppercase tracking-wider text-hc-sub block mb-1">Leverage (x)</label>
-          <input id="posLev" type="number" step="1" min="1" max="150" placeholder="cth: 10" oninput="handlePositionInput()" class="w-full px-3 py-2 rounded-xl bg-hc-bg border border-hc-border text-xs font-num font-bold text-hc-gold focus:outline-none focus:border-hc-gold" />
-        </div>
-
-        <!-- Margin USDT -->
-        <div>
-          <label for="posMargin" class="text-[10px] font-bold uppercase tracking-wider text-hc-sub block mb-1">Margin USDT (Opsional)</label>
-          <input id="posMargin" type="number" step="any" placeholder="cth: 50" oninput="handlePositionInput()" class="w-full px-3 py-2 rounded-xl bg-hc-bg border border-hc-border text-xs font-num font-bold text-white focus:outline-none focus:border-hc-cyan" />
+          <input id="posLev" type="number" step="1" min="1" max="150" placeholder="cth: 10" oninput="handlePositionInput()" class="w-full px-3 py-2 rounded-xl bg-hc-bg border border-hc-border text-xs font-num font-bold text-white focus:outline-none focus:border-hc-cyan" />
         </div>
       </div>
 
-      <!-- Optional Note & Action Button -->
+      <!-- Note + Action Buttons -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 pt-1">
-        <input id="posNote" type="text" placeholder="Catatan tambahan opsional (misal: 'nyangkut dari pagi, takut kena SL')" oninput="handlePositionInput()" class="flex-1 px-3 py-2 rounded-xl bg-hc-bg border border-hc-border text-xs text-slate-200 focus:outline-none focus:border-hc-cyan" />
-        <button id="btnGaskanCek" type="button" onclick="runGaskanCheck()" class="w-full md:w-auto px-6 py-2.5 rounded-xl bg-hc-cyan hover:brightness-110 text-black font-black text-xs sm:text-sm shadow-lg shadow-hc-cyan/25 transition active:scale-95 flex items-center justify-center gap-2 shrink-0">
-          <span>🔍</span>
-          <span>GASKAN CEK</span>
-        </button>
+        <input id="posNote" type="text" placeholder="Catatan opsional (misal: 'nyangkut dari pagi, takut kena liq')" oninput="handlePositionInput()" class="flex-1 px-3 py-2 rounded-xl bg-hc-bg border border-hc-border text-xs text-slate-200 focus:outline-none focus:border-hc-cyan" />
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="saveCurrentPosition()" class="flex-1 md:flex-none px-4 py-2.5 rounded-xl bg-hc-gold hover:brightness-110 text-black font-black text-xs sm:text-sm transition active:scale-95 flex items-center justify-center gap-1.5">
+            <span>💾</span><span>Simpan Posisi</span>
+          </button>
+          <button id="btnGaskanCek" type="button" onclick="runGaskanCheck()" class="flex-1 md:flex-none px-6 py-2.5 rounded-xl bg-hc-cyan hover:brightness-110 text-black font-black text-xs sm:text-sm shadow-lg shadow-hc-cyan/25 transition active:scale-95 flex items-center justify-center gap-1.5">
+            <span>🔍</span><span>GASKAN CEK</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -237,8 +217,8 @@
     <div id="aiAnalysisCard" class="hidden bg-hc-card border-2 border-hc-cyan/70 rounded-2xl p-3.5 sm:p-5 shadow-2xl space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-hc-border">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2.5 py-0.5 rounded bg-hc-cyan text-black text-[11px] font-black tracking-wide">HARCHECK POSITION AUDIT</span>
-          <span id="aiModelUsedBadge" class="text-[11px] font-num font-bold text-slate-200 bg-hc-elevated px-2 py-0.5 rounded border border-hc-border">Local Quant Engine</span>
+          <span class="px-2.5 py-0.5 rounded bg-hc-cyan text-black text-[11px] font-black tracking-wide">HARCHECK DEEP AUDIT</span>
+          <span id="aiModelUsedBadge" class="text-[11px] font-num font-bold text-slate-200 bg-hc-elevated px-2 py-0.5 rounded border border-hc-border">Gemini AI</span>
         </div>
         <div class="flex items-center gap-2">
           <span id="aiPayloadBadge" class="text-[11px] font-num font-bold text-hc-gold bg-hc-gold/15 px-2.5 py-0.5 rounded border border-hc-gold/40">4-TF Telemetry • 172c</span>
@@ -274,15 +254,14 @@
             <button type="button" onclick="toggleApiKeyVisibility()" id="btnToggleKeyVis" class="text-[11px] font-bold text-hc-cyan hover:underline">Tampilkan</button>
           </div>
           <input id="inputApiKey" type="password" placeholder="AIzaSy..." class="w-full px-3 py-2.5 rounded-xl bg-hc-bg border border-hc-border text-xs font-num text-white focus:outline-none focus:border-hc-cyan" />
-          <p class="text-[11px] text-slate-400 mt-1">Tersimpan lokal di browser. Jika kosong, otomatis memakai analisa kuantitatif lokal 4-TF.</p>
+          <p class="text-[11px] text-slate-400 mt-1">Wajib diisi agar Gaskan Cek melakukan analisa mendalam lewat Gemini AI (sama seperti HarCript).</p>
         </div>
 
         <div>
           <div class="flex items-center justify-between mb-1">
             <label for="selectGeminiModel" class="text-xs font-extrabold text-white">Model Gemini AI</label>
             <button type="button" onclick="fetchAndPopulateGeminiModels(false)" id="btnFetchModels" class="text-[11px] font-bold text-hc-gold hover:underline flex items-center gap-1">
-              <span>🔄</span>
-              <span>Cek &amp; Muat Model Aktif</span>
+              <span>🔄</span><span>Cek &amp; Muat Model Aktif</span>
             </button>
           </div>
           <select id="selectGeminiModel" class="w-full px-3 py-2.5 rounded-xl bg-hc-bg border border-hc-border text-xs font-bold text-white focus:outline-none focus:border-hc-cyan">
@@ -326,21 +305,22 @@
     }
 
     let savedPairs = [...DEFAULT_PAIRS];
-    try {
-      const p = JSON.parse(safeGet('harcheck_pairs', 'null'));
-      if (Array.isArray(p) && p.length) savedPairs = p;
-    } catch (e) {}
+    try { const p = JSON.parse(safeGet('harcheck_pairs', 'null')); if (Array.isArray(p) && p.length) savedPairs = p; } catch (e) {}
 
-    let savedPositions = {};
-    try {
-      const p = JSON.parse(safeGet('harcheck_positions', '{}'));
-      if (p && typeof p === 'object') savedPositions = p;
-    } catch (e) {}
+    // Draft form per coin
+    let draftPositions = {};
+    try { const p = JSON.parse(safeGet('harcheck_drafts', '{}')); if (p && typeof p === 'object') draftPositions = p; } catch (e) {}
+
+    // Saved positions LIST per coin: { ETHUSDT: [ {id, dir, entry, size, tp, sl, lev, note, savedAt}, ... ] }
+    let savedPositionsMap = {};
+    try { const p = JSON.parse(safeGet('harcheck_saved_list', '{}')); if (p && typeof p === 'object') savedPositionsMap = p; } catch (e) {}
 
     const state = {
       symbol: safeGet('harcheck_symbol', savedPairs[0] || 'ETHUSDT'),
       pairs: savedPairs,
-      positions: savedPositions,
+      drafts: draftPositions,
+      savedList: savedPositionsMap,
+      activeSavedId: null,
       apiKey: safeGet('harcheck_gemini_key', safeGet('harcrypt_gemini_key', '')),
       geminiModel: normalizeGeminiModel(safeGet('harcheck_gemini_model', 'gemini-2.5-flash')),
       availableModels: [],
@@ -349,7 +329,6 @@
       isRefreshing: false,
       priceWs: null,
       wsSymbol: '',
-      wsReconnectTimer: null,
       resizeObserver: null,
       activeAbortController: null,
       analysisCancelled: false,
@@ -357,9 +336,8 @@
       chartsData: {}
     };
 
-    function getCurrentPos() {
-      return state.positions[state.symbol] || { dir: 'LONG', entry: '', tp: '', sl: '', lev: '', margin: '', note: '' };
-    }
+    function getCoinUnit(sym) { return String(sym || state.symbol).replace(/USDT$/i, ''); }
+    function getCurrentDraft() { return state.drafts[state.symbol] || { dir: 'LONG', entry: '', size: '', tp: '', sl: '', lev: '', note: '' }; }
 
     function formatPrice(val) {
       const num = Number(val);
@@ -386,8 +364,7 @@
     }
 
     function showToast(msg, type = 'info') {
-      const c = document.getElementById('toastContainer');
-      if (!c) return;
+      const c = document.getElementById('toastContainer'); if (!c) return;
       const styles = {
         success: 'bg-hc-card border-hc-green text-hc-green',
         warn: 'bg-hc-card border-hc-gold text-hc-gold',
@@ -409,23 +386,26 @@
       if (dot) dot.className = `w-2 h-2 rounded-full live-dot ${src === 'synthetic' ? 'bg-hc-gold' : 'bg-hc-green'}`;
     }
 
-    // POSITION INPUT HANDLERS
+    // =========================================================================
+    // FORM & SAVED POSITIONS MANAGEMENT (MARK PRICE + COIN SIZE)
+    // =========================================================================
     function loadPositionForm() {
-      const p = getCurrentPos();
+      const p = getCurrentDraft();
       document.getElementById('posCoinBadge').textContent = state.symbol;
+      document.getElementById('posSizeUnit').textContent = getCoinUnit(state.symbol);
       document.getElementById('posEntry').value = p.entry || '';
+      document.getElementById('posSize').value = p.size || '';
       document.getElementById('posTp').value = p.tp || '';
       document.getElementById('posSl').value = p.sl || '';
       document.getElementById('posLev').value = p.lev || '';
-      document.getElementById('posMargin').value = p.margin || '';
       document.getElementById('posNote').value = p.note || '';
       updateDirButtons(p.dir || 'LONG');
       updateFloatingBadge();
+      renderSavedPositionsList();
     }
 
     function updateDirButtons(dir) {
-      const bL = document.getElementById('btnDirLong');
-      const bS = document.getElementById('btnDirShort');
+      const bL = document.getElementById('btnDirLong'), bS = document.getElementById('btnDirShort');
       if (dir === 'LONG') {
         bL.className = 'py-1.5 rounded-lg text-xs font-black transition bg-hc-green text-black';
         bS.className = 'py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white';
@@ -436,54 +416,149 @@
     }
 
     function setPosDirection(dir) {
-      const p = getCurrentPos();
-      p.dir = dir;
-      state.positions[state.symbol] = p;
-      safeSet('harcheck_positions', JSON.stringify(state.positions));
+      const p = getCurrentDraft(); p.dir = dir;
+      state.drafts[state.symbol] = p;
+      safeSet('harcheck_drafts', JSON.stringify(state.drafts));
       updateDirButtons(dir);
       updateFloatingBadge();
       renderAllCharts();
     }
 
     function handlePositionInput() {
-      const p = getCurrentPos();
+      const p = getCurrentDraft();
       p.entry = document.getElementById('posEntry').value.trim();
+      p.size = document.getElementById('posSize').value.trim();
       p.tp = document.getElementById('posTp').value.trim();
       p.sl = document.getElementById('posSl').value.trim();
       p.lev = document.getElementById('posLev').value.trim();
-      p.margin = document.getElementById('posMargin').value.trim();
       p.note = document.getElementById('posNote').value.trim();
-      state.positions[state.symbol] = p;
-      safeSet('harcheck_positions', JSON.stringify(state.positions));
+      state.drafts[state.symbol] = p;
+      safeSet('harcheck_drafts', JSON.stringify(state.drafts));
       updateFloatingBadge();
       renderAllCharts();
     }
 
-    function clearCurrentPosition() {
-      delete state.positions[state.symbol];
-      safeSet('harcheck_positions', JSON.stringify(state.positions));
+    function resetFormInputs() {
+      state.activeSavedId = null;
+      state.drafts[state.symbol] = { dir: 'LONG', entry: '', size: '', tp: '', sl: '', lev: '', note: '' };
+      safeSet('harcheck_drafts', JSON.stringify(state.drafts));
       loadPositionForm();
       renderAllCharts();
-      showToast(`Input posisi ${state.symbol} dibersihkan.`, 'info');
     }
 
+    function saveCurrentPosition() {
+      const p = getCurrentDraft();
+      const entryNum = parseFloat(p.entry);
+      if (!isFinite(entryNum) || entryNum <= 0) {
+        showToast('Isi Harga Entry sebelum menyimpan posisi!', 'warn');
+        document.getElementById('posEntry').focus();
+        return;
+      }
+      if (!Array.isArray(state.savedList[state.symbol])) state.savedList[state.symbol] = [];
+      const newId = 'pos_' + Date.now();
+      const item = {
+        id: newId,
+        dir: p.dir || 'LONG',
+        entry: p.entry,
+        size: p.size || '',
+        tp: p.tp || '',
+        sl: p.sl || '',
+        lev: p.lev || '',
+        note: p.note || '',
+        savedAt: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+      };
+      state.savedList[state.symbol].unshift(item);
+      state.activeSavedId = newId;
+      safeSet('harcheck_saved_list', JSON.stringify(state.savedList));
+      renderSavedPositionsList();
+      renderPairPills();
+      showToast(`Posisi ${state.symbol} ${item.dir} @ ${item.entry} disimpan!`, 'success');
+    }
+
+    function loadSavedPosition(id) {
+      const list = state.savedList[state.symbol] || [];
+      const found = list.find(x => x.id === id);
+      if (!found) return;
+      state.activeSavedId = id;
+      state.drafts[state.symbol] = { ...found };
+      safeSet('harcheck_drafts', JSON.stringify(state.drafts));
+      loadPositionForm();
+      renderAllCharts();
+      showToast(`Memuat posisi ${found.dir} @ ${found.entry}`, 'info');
+    }
+
+    function deleteSavedPosition(id) {
+      const list = state.savedList[state.symbol] || [];
+      state.savedList[state.symbol] = list.filter(x => x.id !== id);
+      if (state.activeSavedId === id) state.activeSavedId = null;
+      safeSet('harcheck_saved_list', JSON.stringify(state.savedList));
+      renderSavedPositionsList();
+      renderPairPills();
+      showToast('Posisi tersimpan dihapus.', 'info');
+    }
+
+    function renderSavedPositionsList() {
+      const wrap = document.getElementById('savedPositionsList');
+      const countLbl = document.getElementById('savedCountLabel');
+      const list = state.savedList[state.symbol] || [];
+      countLbl.textContent = list.length;
+
+      if (!list.length) {
+        wrap.innerHTML = `<span class="text-[11px] text-slate-500 italic">Belum ada posisi disimpan untuk ${state.symbol}. Isi form lalu klik <b>💾 Simpan Posisi</b>.</span>`;
+        return;
+      }
+
+      const unit = getCoinUnit(state.symbol);
+      const refPrice = state.ticker.markPrice || state.ticker.lastPrice || 0;
+
+      wrap.innerHTML = list.map(item => {
+        const isActive = item.id === state.activeSavedId;
+        const isLong = item.dir === 'LONG';
+        const entry = parseFloat(item.entry) || 0;
+        const size = parseFloat(item.size) || 0;
+        let pnlTag = '';
+        if (entry > 0 && refPrice > 0) {
+          const pnl = size > 0
+            ? (isLong ? (refPrice - entry) * size : (entry - refPrice) * size)
+            : null;
+          const pct = isLong ? ((refPrice - entry) / entry) * 100 : ((entry - refPrice) / entry) * 100;
+          const c = pct >= 0 ? 'text-hc-green' : 'text-hc-red';
+          pnlTag = pnl !== null
+            ? `<span class="${c} font-black">${pnl >= 0 ? '+' : ''}$${pnl.toFixed(2)}</span>`
+            : `<span class="${c} font-black">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</span>`;
+        }
+
+        return `
+          <div class="relative inline-flex items-center">
+            <button type="button" onclick="loadSavedPosition('${item.id}')" class="pl-2.5 pr-6 py-1.5 rounded-xl border text-[11px] font-num transition flex items-center gap-1.5 ${isActive ? 'bg-hc-elevated border-hc-cyan text-white shadow-md' : 'bg-hc-bg hover:bg-hc-elevated border-hc-border text-slate-200'}">
+              <span class="px-1.5 py-0.5 rounded text-[9px] font-black ${isLong ? 'bg-hc-green text-black' : 'bg-hc-red text-white'}">${item.dir}</span>
+              <span class="font-bold">@ ${item.entry}</span>
+              ${item.size ? `<span class="text-slate-400">${item.size} ${unit}</span>` : ''}
+              ${pnlTag}
+            </button>
+            <button type="button" onclick="event.stopPropagation(); deleteSavedPosition('${item.id}')" title="Hapus posisi ini" class="absolute right-1.5 w-4 h-4 rounded-full bg-black/70 hover:bg-hc-red text-white/80 hover:text-white text-[10px] font-black flex items-center justify-center transition">×</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // EXACT BINANCE FUTURES PNL USING MARK PRICE & COIN SIZE
     function calcFloatingMetrics() {
-      const p = getCurrentPos();
+      const p = getCurrentDraft();
       const entry = parseFloat(p.entry);
-      const last = state.ticker.lastPrice || 0;
-      if (!isFinite(entry) || entry <= 0 || !last) return null;
+      const refPrice = state.ticker.markPrice || state.ticker.lastPrice || 0;
+      if (!isFinite(entry) || entry <= 0 || !refPrice) return null;
       const isLong = (p.dir || 'LONG') === 'LONG';
-      const rawPct = isLong ? ((last - entry) / entry) * 100 : ((entry - last) / entry) * 100;
+      const rawPct = isLong ? ((refPrice - entry) / entry) * 100 : ((entry - refPrice) / entry) * 100;
       const lev = Math.max(1, parseFloat(p.lev) || 1);
       const roePct = rawPct * lev;
-      const margin = parseFloat(p.margin) || 0;
-      const pnlUsdt = margin > 0 ? (margin * roePct) / 100 : null;
-      return { isLong, entry, last, rawPct, lev, roePct, margin, pnlUsdt };
+      const sizeCoin = parseFloat(p.size) || 0;
+      const pnlUsdt = sizeCoin > 0 ? (isLong ? (refPrice - entry) * sizeCoin : (entry - refPrice) * sizeCoin) : null;
+      return { isLong, entry, refPrice, sizeCoin, rawPct, lev, roePct, pnlUsdt };
     }
 
     function updateFloatingBadge() {
-      const el = document.getElementById('floatingStatusBadge');
-      if (!el) return;
+      const el = document.getElementById('floatingStatusBadge'); if (!el) return;
       const m = calcFloatingMetrics();
       if (!m) {
         el.textContent = 'Belum ada Entry';
@@ -492,19 +567,18 @@
       }
       const isProfit = m.rawPct >= 0;
       const sign = isProfit ? '+' : '';
-      const usdtStr = m.pnlUsdt !== null ? ` • ${sign}$${m.pnlUsdt.toFixed(2)}` : '';
-      const levStr = m.lev > 1 ? ` (ROE ${sign}${m.roePct.toFixed(1)}%)` : '';
+      const usdtStr = m.pnlUsdt !== null ? ` • ${sign}$${m.pnlUsdt.toFixed(2)} (Mark)` : ' (Mark)';
+      const levStr = m.lev > 1 ? ` | ROE ${sign}${m.roePct.toFixed(1)}%` : '';
       el.textContent = `${m.isLong ? 'LONG' : 'SHORT'} ${sign}${m.rawPct.toFixed(2)}%${levStr}${usdtStr}`;
       el.className = `text-[11px] font-num font-black px-2 py-0.5 rounded border ${isProfit ? 'bg-hc-green/20 text-hc-green border-hc-green/50' : 'bg-hc-red/20 text-hc-red border-hc-red/50'}`;
     }
 
     // PAIRS UI
     function renderPairPills() {
-      const wrap = document.getElementById('pairPills');
-      if (!wrap) return;
+      const wrap = document.getElementById('pairPills'); if (!wrap) return;
       wrap.innerHTML = state.pairs.map(sym => {
         const isActive = sym === state.symbol;
-        const hasPos = Boolean(state.positions[sym]?.entry);
+        const savedCount = (state.savedList[sym] || []).length;
         const base = sym.replace(/USDT$/i, '');
         const pillClass = isActive
           ? 'bg-hc-cyan text-black border-hc-cyan font-black shadow-md shadow-hc-cyan/20'
@@ -515,8 +589,8 @@
         return `
           <div class="relative inline-flex items-center">
             <button type="button" onclick="selectCoin('${sym}')" class="px-3 py-1.5 rounded-lg border text-xs transition active:scale-95 flex items-center gap-1 ${pillClass}">
-              ${hasPos ? `<span class="w-1.5 h-1.5 rounded-full ${isActive ? 'bg-black' : 'bg-hc-gold'}"></span>` : ''}
               <span>${base}</span><span class="opacity-70 text-[10px]">/USDT</span>
+              ${savedCount > 0 ? `<span class="ml-0.5 px-1 rounded text-[9px] font-black ${isActive ? 'bg-black text-hc-cyan' : 'bg-hc-gold text-black'}">${savedCount}</span>` : ''}
             </button>
             ${removeBtn}
           </div>
@@ -527,6 +601,7 @@
     function selectCoin(sym) {
       if (state.symbol === sym) return;
       state.symbol = sym;
+      state.activeSavedId = null;
       safeSet('harcheck_symbol', sym);
       document.getElementById('aiAnalysisCard')?.classList.add('hidden');
       renderPairPills();
@@ -550,32 +625,21 @@
     }
 
     function toggleInlineAddCoin(force) {
-      const box = document.getElementById('inlineAddCoinBox');
-      const btn = document.getElementById('btnToggleAddCoin');
-      const sug = document.getElementById('quickCoinSuggestions');
-      const inp = document.getElementById('inlineCoinInput');
+      const box = document.getElementById('inlineAddCoinBox'), btn = document.getElementById('btnToggleAddCoin'), sug = document.getElementById('quickCoinSuggestions'), inp = document.getElementById('inlineCoinInput');
       const show = typeof force === 'boolean' ? force : box.classList.contains('hidden');
-      box.classList.toggle('hidden', !show);
-      btn.classList.toggle('hidden', show);
-      sug.classList.toggle('hidden', !show);
+      box.classList.toggle('hidden', !show); btn.classList.toggle('hidden', show); sug.classList.toggle('hidden', !show);
       if (show && inp) { inp.value = ''; inp.focus(); }
     }
 
     function submitInlineAddCoin() {
-      const inp = document.getElementById('inlineCoinInput');
-      let sym = String(inp?.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      let sym = String(document.getElementById('inlineCoinInput')?.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
       if (!sym) return;
       if (!sym.endsWith('USDT')) sym += 'USDT';
-      quickAddPair(sym);
-      toggleInlineAddCoin(false);
+      quickAddPair(sym); toggleInlineAddCoin(false);
     }
 
     function quickAddPair(sym) {
-      if (!state.pairs.includes(sym)) {
-        state.pairs.push(sym);
-        safeSet('harcheck_pairs', JSON.stringify(state.pairs));
-        showToast(`${sym} ditambahkan!`, 'success');
-      }
+      if (!state.pairs.includes(sym)) { state.pairs.push(sym); safeSet('harcheck_pairs', JSON.stringify(state.pairs)); showToast(`${sym} ditambahkan!`, 'success'); }
       selectCoin(sym);
     }
 
@@ -585,9 +649,7 @@
       const sel = document.getElementById('selectGeminiModel');
       if (sel) {
         if (!Array.from(sel.options).some(o => o.value === state.geminiModel)) {
-          const opt = document.createElement('option');
-          opt.value = state.geminiModel;
-          opt.textContent = `${state.geminiModel} (Aktif)`;
+          const opt = document.createElement('option'); opt.value = state.geminiModel; opt.textContent = `${state.geminiModel} (Aktif)`;
           sel.insertBefore(opt, sel.firstChild);
         }
         sel.value = state.geminiModel;
@@ -596,8 +658,7 @@
     }
     function closeSettingsModal() { document.getElementById('settingsModal').classList.add('hidden'); }
     function toggleApiKeyVisibility() {
-      const inp = document.getElementById('inputApiKey');
-      const btn = document.getElementById('btnToggleKeyVis');
+      const inp = document.getElementById('inputApiKey'), btn = document.getElementById('btnToggleKeyVis');
       inp.type = inp.type === 'password' ? 'text' : 'password';
       btn.textContent = inp.type === 'password' ? 'Tampilkan' : 'Sembunyikan';
     }
@@ -643,43 +704,30 @@
       }
     }
 
-    // LIVE MARKET DATA
+    // MARKET DATA
     function updateWibClock() {
       const el = document.getElementById('hdrWibClock');
       if (el) el.textContent = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(new Date()).replace(/\./g, ':') + ' WIB';
     }
 
     async function fetchJsonWithTimeout(url, ms = 6500) {
-      const c = new AbortController();
-      const id = setTimeout(() => c.abort(), ms);
-      try {
-        const r = await fetch(url, { cache: 'no-store', signal: c.signal });
-        clearTimeout(id);
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        return await r.json();
-      } catch (e) { clearTimeout(id); throw e; }
+      const c = new AbortController(); const id = setTimeout(() => c.abort(), ms);
+      try { const r = await fetch(url, { cache: 'no-store', signal: c.signal }); clearTimeout(id); if (!r.ok) throw new Error(`HTTP ${r.status}`); return await r.json(); }
+      catch (e) { clearTimeout(id); throw e; }
     }
 
     async function fetchWithFallback(u1, u2, u3) {
       try { const d = await fetchJsonWithTimeout(u1); updateConnBadge('fapi', 'Live Binance Futures • 172c'); return d; }
       catch (e1) {
         try { const d = await fetchJsonWithTimeout(u2); updateConnBadge('spot', 'Live Binance Spot Fallback • 172c'); return d; }
-        catch (e2) {
-          const d = await fetchJsonWithTimeout(u3);
-          updateConnBadge('vision', 'Live Binance Vision • 172c');
-          return d;
-        }
+        catch (e2) { const d = await fetchJsonWithTimeout(u3); updateConnBadge('vision', 'Live Binance Vision • 172c'); return d; }
       }
     }
 
     async function fetchTickerData(sym) {
       try {
         const [t, m] = await Promise.all([
-          fetchWithFallback(
-            `https://fapi.binance.com/fapi/v1/ticker/24hr?symbol=${sym}`,
-            `https://api.binance.com/api/v3/ticker/24hr?symbol=${sym}`,
-            `https://data-api.binance.vision/api/v3/ticker/24hr?symbol=${sym}`
-          ),
+          fetchWithFallback(`https://fapi.binance.com/fapi/v1/ticker/24hr?symbol=${sym}`, `https://api.binance.com/api/v3/ticker/24hr?symbol=${sym}`, `https://data-api.binance.vision/api/v3/ticker/24hr?symbol=${sym}`),
           fetchJsonWithTimeout(`https://fapi.binance.com/fapi/v1/premiumIndex?symbol=${sym}`, 4000).catch(() => null)
         ]);
         const last = parseFloat(t.lastPrice);
@@ -693,26 +741,17 @@
           };
           updateHeaderTickerUI();
           updateFloatingBadge();
+          renderSavedPositionsList();
         }
-      } catch (e) {
-        updateConnBadge('synthetic', 'Mode Simulasi Offline');
-      }
+      } catch (e) { updateConnBadge('synthetic', 'Mode Simulasi Offline'); }
     }
 
     async function fetchKlines(sym, tf) {
       try {
-        const raw = await fetchWithFallback(
-          `https://fapi.binance.com/fapi/v1/klines?symbol=${sym}&interval=${tf}&limit=${FETCH_CANDLES}`,
-          `https://api.binance.com/api/v3/klines?symbol=${sym}&interval=${tf}&limit=${FETCH_CANDLES}`,
-          `https://data-api.binance.vision/api/v3/klines?symbol=${sym}&interval=${tf}&limit=${FETCH_CANDLES}`
-        );
-        return raw.map(k => ({
-          openTime: Number(k[0]), open: parseFloat(k[1]), high: parseFloat(k[2]),
-          low: parseFloat(k[3]), close: parseFloat(k[4]), volume: parseFloat(k[5])
-        }));
+        const raw = await fetchWithFallback(`https://fapi.binance.com/fapi/v1/klines?symbol=${sym}&interval=${tf}&limit=${FETCH_CANDLES}`, `https://api.binance.com/api/v3/klines?symbol=${sym}&interval=${tf}&limit=${FETCH_CANDLES}`, `https://data-api.binance.vision/api/v3/klines?symbol=${sym}&interval=${tf}&limit=${FETCH_CANDLES}`);
+        return raw.map(k => ({ openTime: Number(k[0]), open: parseFloat(k[1]), high: parseFloat(k[2]), low: parseFloat(k[3]), close: parseFloat(k[4]), volume: parseFloat(k[5]) }));
       } catch (e) {
-        const base = state.ticker.lastPrice || BASE_PRICES[sym] || 100;
-        const bars = []; let p = base;
+        const base = state.ticker.lastPrice || BASE_PRICES[sym] || 100, bars = []; let p = base;
         for (let i = FETCH_CANDLES - 1; i >= 0; i--) {
           const o = p, c = o * (1 + (Math.random() - 0.495) * 0.006);
           bars.push({ openTime: Date.now() - i * (TF_MS_MAP[tf] || 60000), open: o, high: Math.max(o, c) * 1.002, low: Math.min(o, c) * 0.998, close: c, volume: 1000 + Math.random() * 2000 });
@@ -736,7 +775,7 @@
     function connectLiveWS(sym) {
       const s = sym.toLowerCase();
       if (state.priceWs && state.wsSymbol === s && state.priceWs.readyState <= 1) return;
-      if (state.priceWs) { try { state.priceWs.close(); } catch (e) {} }
+      if (state.priceWs) try { state.priceWs.close(); } catch (e) {}
       state.wsSymbol = s;
       try {
         const ws = new WebSocket(`wss://fstream.binance.com/stream?streams=${s}@markPrice@1s/${s}@miniTicker`);
@@ -747,21 +786,17 @@
             if ((msg.stream || '').includes('@markPrice') && d.p) {
               state.ticker.markPrice = parseFloat(d.p);
               document.getElementById('hdrMarkPrice').textContent = formatPrice(state.ticker.markPrice);
+              updateFloatingBadge();
+              renderSavedPositionsList();
             } else if (d.c) {
               const last = parseFloat(d.c);
               if (last > 0) {
                 state.ticker.lastPrice = last;
                 if (d.o) state.ticker.priceChangePercent = ((last - parseFloat(d.o)) / parseFloat(d.o)) * 100;
                 updateHeaderTickerUI();
-                updateFloatingBadge();
                 SCALPER_TFS.forEach(tf => {
                   const arr = state.chartsData[tf]?.candles;
-                  if (arr?.length) {
-                    const lastC = arr[arr.length - 1];
-                    lastC.close = last;
-                    if (last > lastC.high) lastC.high = last;
-                    if (last < lastC.low) lastC.low = last;
-                  }
+                  if (arr?.length) { const lc = arr[arr.length - 1]; lc.close = last; if (last > lc.high) lc.high = last; if (last < lc.low) lc.low = last; }
                 });
                 renderAllCharts();
               }
@@ -771,13 +806,11 @@
       } catch (e) {}
     }
 
-    // INDICATORS
+    // INDICATORS & CHARTS
     function calcEMA(vals, p) {
-      const out = new Array(vals.length).fill(null);
-      if (vals.length < p) return out;
+      const out = new Array(vals.length).fill(null); if (vals.length < p) return out;
       let sum = 0; for (let i = 0; i < p; i++) sum += vals[i];
-      let prev = sum / p; out[p - 1] = prev;
-      const k = 2 / (p + 1);
+      let prev = sum / p; out[p - 1] = prev; const k = 2 / (p + 1);
       for (let i = p; i < vals.length; i++) { prev = vals[i] * k + prev * (1 - k); out[i] = prev; }
       return out;
     }
@@ -792,54 +825,32 @@
       return o;
     }
     function calcRSI(closes, p) {
-      const r = new Array(closes.length).fill(null);
-      if (closes.length <= p) return r;
-      let g = 0, l = 0;
-      for (let i = 1; i <= p; i++) { const d = closes[i] - closes[i - 1]; if (d >= 0) g += d; else l -= d; }
-      let ag = g / p, al = l / p;
-      r[p] = al === 0 ? 100 : 100 - (100 / (1 + ag / al));
-      for (let i = p + 1; i < closes.length; i++) {
-        const d = closes[i] - closes[i - 1];
-        ag = (ag * (p - 1) + (d > 0 ? d : 0)) / p;
-        al = (al * (p - 1) + (d < 0 ? -d : 0)) / p;
-        r[i] = al === 0 ? 100 : 100 - (100 / (1 + ag / al));
-      }
+      const r = new Array(closes.length).fill(null); if (closes.length <= p) return r;
+      let g = 0, l = 0; for (let i = 1; i <= p; i++) { const d = closes[i] - closes[i - 1]; if (d >= 0) g += d; else l -= d; }
+      let ag = g / p, al = l / p; r[p] = al === 0 ? 100 : 100 - (100 / (1 + ag / al));
+      for (let i = p + 1; i < closes.length; i++) { const d = closes[i] - closes[i - 1]; ag = (ag * (p - 1) + (d > 0 ? d : 0)) / p; al = (al * (p - 1) + (d < 0 ? -d : 0)) / p; r[i] = al === 0 ? 100 : 100 - (100 / (1 + ag / al)); }
       return r;
     }
 
     function computeTfData(bars) {
-      const closes = bars.map(b => b.close), vols = bars.map(b => b.volume);
-      const obvAll = calcOBV(bars);
-      const start = Math.max(0, bars.length - VISIBLE_CANDLES);
+      const closes = bars.map(b => b.close), vols = bars.map(b => b.volume), obvAll = calcOBV(bars), start = Math.max(0, bars.length - VISIBLE_CANDLES);
       return {
-        candles: bars.slice(start),
-        ema7: calcEMA(closes, 7).slice(start),
-        ema25: calcEMA(closes, 25).slice(start),
-        ema99: calcEMA(closes, 99).slice(start),
-        volMa5: calcSMA(vols, 5).slice(start),
-        volMa10: calcSMA(vols, 10).slice(start),
-        obv: obvAll.slice(start),
-        obvEma10: calcEMA(obvAll, 10).slice(start),
-        rsi6: calcRSI(closes, 6).slice(start),
-        rsi14: calcRSI(closes, 14).slice(start),
-        rsi24: calcRSI(closes, 24).slice(start)
+        candles: bars.slice(start), ema7: calcEMA(closes, 7).slice(start), ema25: calcEMA(closes, 25).slice(start), ema99: calcEMA(closes, 99).slice(start),
+        volMa5: calcSMA(vols, 5).slice(start), volMa10: calcSMA(vols, 10).slice(start), obv: obvAll.slice(start), obvEma10: calcEMA(obvAll, 10).slice(start),
+        rsi6: calcRSI(closes, 6).slice(start), rsi14: calcRSI(closes, 14).slice(start), rsi24: calcRSI(closes, 24).slice(start)
       };
     }
 
-    // CHART RENDERER WITH ENTRY / TP / SL LINES
     function renderChart(canvas, tf, d) {
       if (!canvas || !d?.candles?.length) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const width = Math.max(320, canvas.clientWidth || canvas.parentElement?.clientWidth || 380);
       const height = Math.max(250, canvas.clientHeight || 435);
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      const ctx = canvas.getContext('2d');
-      ctx.save(); ctx.scale(dpr, dpr);
+      canvas.width = Math.floor(width * dpr); canvas.height = Math.floor(height * dpr);
+      const ctx = canvas.getContext('2d'); ctx.save(); ctx.scale(dpr, dpr);
 
       const BG = '#161A1E', GRID = '#22272E', BORDER = '#2B3139', GREEN = '#0ECB81', RED = '#F6465D', YELLOW = '#FCD535', MAGENTA = '#E84393', PURPLE = '#A855F7', CYAN = '#00CEC9', ORANGE = '#FF9F1C';
       ctx.fillStyle = BG; ctx.fillRect(0, 0, width, height);
-
       const rightAxisW = 74, plotW = width - rightAxisW;
       const mainH = Math.floor(height * 0.56), volTop = mainH, volH = Math.floor(height * 0.15), obvTop = volTop + volH, obvH = Math.floor(height * 0.14), rsiTop = obvTop + obvH, rsiH = height - rsiTop;
       const count = d.candles.length, slotW = plotW / count, bodyW = Math.max(1.5, Math.min(slotW * 0.72, 7.2));
@@ -859,20 +870,11 @@
         [d.ema7[i], d.ema25[i], d.ema99[i]].forEach(v => { if (v != null && isFinite(v)) { if (v > maxP) maxP = v; if (v < minP) minP = v; } });
       });
 
-      const pos = getCurrentPos();
-      const entryNum = parseFloat(pos.entry), tpNum = parseFloat(pos.tp), slNum = parseFloat(pos.sl);
+      const pos = getCurrentDraft(), entryNum = parseFloat(pos.entry), tpNum = parseFloat(pos.tp), slNum = parseFloat(pos.sl);
       const liveLast = state.ticker.lastPrice || d.candles[count - 1].close;
-      [liveLast, entryNum, tpNum, slNum].forEach(v => {
-        if (isFinite(v) && v > 0) {
-          // Only stretch chart scale modestly if within 15% of current price
-          if (Math.abs(v - liveLast) / liveLast < 0.15) {
-            if (v > maxP) maxP = v; if (v < minP) minP = v;
-          }
-        }
-      });
+      [liveLast, entryNum, tpNum, slNum].forEach(v => { if (isFinite(v) && v > 0 && Math.abs(v - liveLast) / liveLast < 0.15) { if (v > maxP) maxP = v; if (v < minP) minP = v; } });
 
-      const span = Math.max(maxP - minP, maxP * 0.0005, 1e-8);
-      const scaleMax = maxP + span * 0.14, scaleMin = minP - span * 0.14, scaleSpan = scaleMax - scaleMin;
+      const span = Math.max(maxP - minP, maxP * 0.0005, 1e-8), scaleMax = maxP + span * 0.14, scaleMin = minP - span * 0.14, scaleSpan = scaleMax - scaleMin;
       const pToY = p => ((scaleMax - p) / scaleSpan) * mainH;
 
       ctx.font = '600 10px "JetBrains Mono", monospace'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#EAECEF'; ctx.textAlign = 'left';
@@ -880,10 +882,8 @@
 
       d.candles.forEach((c, i) => {
         const col = c.close >= c.open ? GREEN : RED, cx = i * slotW + slotW * 0.5;
-        ctx.strokeStyle = col; ctx.lineWidth = 1.1;
-        ctx.beginPath(); ctx.moveTo(cx, pToY(c.high)); ctx.lineTo(cx, pToY(c.low)); ctx.stroke();
-        ctx.fillStyle = col;
-        ctx.fillRect(cx - bodyW / 2, Math.min(pToY(c.open), pToY(c.close)), bodyW, Math.max(1.5, Math.abs(pToY(c.close) - pToY(c.open))));
+        ctx.strokeStyle = col; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.moveTo(cx, pToY(c.high)); ctx.lineTo(cx, pToY(c.low)); ctx.stroke();
+        ctx.fillStyle = col; ctx.fillRect(cx - bodyW / 2, Math.min(pToY(c.open), pToY(c.close)), bodyW, Math.max(1.5, Math.abs(pToY(c.close) - pToY(c.open))));
       });
 
       const drawLine = (arr, col, mapY, w = 1.5) => {
@@ -893,72 +893,48 @@
       };
       drawLine(d.ema7, YELLOW, pToY); drawLine(d.ema25, MAGENTA, pToY); drawLine(d.ema99, PURPLE, pToY, 1.6);
 
-      // Draw Entry / TP / SL Horizontal Overlay Lines
       const drawPosLine = (price, label, color) => {
         if (!isFinite(price) || price <= 0) return;
-        const y = pToY(price);
-        if (y < 14 || y > mainH - 4) return;
-        ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = color; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(plotW, y); ctx.stroke(); ctx.restore();
-        ctx.fillStyle = color;
-        const tw = ctx.measureText(label).width + 8;
-        ctx.fillRect(6, y - 8, tw, 15);
-        ctx.fillStyle = color === '#0ECB81' || color === '#FCD535' ? '#000' : '#FFF';
-        ctx.fillText(label, 10, y - 0.5);
+        const y = pToY(price); if (y < 14 || y > mainH - 4) return;
+        ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(plotW, y); ctx.stroke(); ctx.restore();
+        ctx.fillStyle = color; const tw = ctx.measureText(label).width + 8; ctx.fillRect(6, y - 8, tw, 15);
+        ctx.fillStyle = color === '#0ECB81' || color === '#FCD535' ? '#000' : '#FFF'; ctx.fillText(label, 10, y - 0.5);
       };
       if (isFinite(entryNum) && entryNum > 0) drawPosLine(entryNum, `${pos.dir || 'LONG'} ENTRY`, (pos.dir || 'LONG') === 'LONG' ? YELLOW : ORANGE);
       if (isFinite(tpNum) && tpNum > 0) drawPosLine(tpNum, `TP`, GREEN);
       if (isFinite(slNum) && slNum > 0) drawPosLine(slNum, `SL`, RED);
 
-      // Live Last Price Line
       const yL = pToY(liveLast);
-      ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(0, yL); ctx.lineTo(plotW, yL); ctx.stroke(); ctx.restore();
+      ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = '#FFF'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, yL); ctx.lineTo(plotW, yL); ctx.stroke(); ctx.restore();
       ctx.fillStyle = GREEN; ctx.fillRect(plotW + 1, Math.max(10, Math.min(mainH - 10, yL)) - 8, rightAxisW - 2, 16);
       ctx.fillStyle = '#000'; ctx.fillText(formatPrice(liveLast), plotW + 4, Math.max(10, Math.min(mainH - 10, yL)));
 
-      // Top Legend
-      ctx.fillStyle = 'rgba(22,26,30,0.92)'; ctx.fillRect(0, 0, plotW, 18);
-      let hx = 6;
-      [
-        { t: `[${TF_LABELS[tf]}]`, c: '#FFF' },
-        { t: `EMA7:${formatPrice(d.ema7[count - 1])}`, c: YELLOW },
-        { t: `EMA25:${formatPrice(d.ema25[count - 1])}`, c: MAGENTA },
-        { t: `EMA99:${formatPrice(d.ema99[count - 1])}`, c: PURPLE }
-      ].forEach(it => { ctx.fillStyle = it.c; ctx.fillText(it.t, hx, 9); hx += ctx.measureText(it.t).width + 8; });
+      ctx.fillStyle = 'rgba(22,26,30,0.92)'; ctx.fillRect(0, 0, plotW, 18); let hx = 6;
+      [{ t: `[${TF_LABELS[tf]}]`, c: '#FFF' }, { t: `EMA7:${formatPrice(d.ema7[count - 1])}`, c: YELLOW }, { t: `EMA25:${formatPrice(d.ema25[count - 1])}`, c: MAGENTA }, { t: `EMA99:${formatPrice(d.ema99[count - 1])}`, c: PURPLE }].forEach(it => { ctx.fillStyle = it.c; ctx.fillText(it.t, hx, 9); hx += ctx.measureText(it.t).width + 8; });
 
-      // VOL Sub-Pane
-      let maxV = 1;
-      d.candles.forEach((c, i) => { if (c.volume > maxV) maxV = c.volume; if (d.volMa5[i] > maxV) maxV = d.volMa5[i]; });
+      let maxV = 1; d.candles.forEach((c, i) => { if (c.volume > maxV) maxV = c.volume; if (d.volMa5[i] > maxV) maxV = d.volMa5[i]; });
       const vTop = volTop + 16, vH = volH - 18, vToY = v => vTop + vH - (v / maxV) * vH;
-      d.candles.forEach((c, i) => {
-        ctx.fillStyle = c.close >= c.open ? 'rgba(14,203,129,0.9)' : 'rgba(246,70,93,0.9)';
-        ctx.fillRect(i * slotW + slotW * 0.5 - bodyW / 2, vToY(c.volume), bodyW, Math.max(1, volTop + volH - vToY(c.volume)));
-      });
+      d.candles.forEach((c, i) => { ctx.fillStyle = c.close >= c.open ? 'rgba(14,203,129,0.9)' : 'rgba(246,70,93,0.9)'; ctx.fillRect(i * slotW + slotW * 0.5 - bodyW / 2, vToY(c.volume), bodyW, Math.max(1, volTop + volH - vToY(c.volume))); });
       drawLine(d.volMa5, YELLOW, vToY, 1.2); drawLine(d.volMa10, MAGENTA, vToY, 1.2);
       ctx.fillStyle = '#FFF'; ctx.fillText(`VOL:${formatCompact(d.candles[count - 1].volume)}`, 6, volTop + 8);
 
-      // OBV Sub-Pane
       let minO = Infinity, maxO = -Infinity;
       d.obv.forEach((o, i) => { if (o < minO) minO = o; if (o > maxO) maxO = o; const oe = d.obvEma10[i]; if (oe != null) { if (oe < minO) minO = oe; if (oe > maxO) maxO = oe; } });
       const oSpan = Math.max(maxO - minO, 1), oToY = v => obvTop + 16 + ((maxO - v) / oSpan) * (obvH - 20);
       drawLine(d.obv, CYAN, oToY, 1.3); drawLine(d.obvEma10, ORANGE, oToY, 1.2);
       ctx.fillStyle = CYAN; ctx.fillText(`OBV:${formatCompact(d.obv[count - 1])}`, 6, obvTop + 8);
 
-      // RSI Sub-Pane
       const rToY = v => rsiTop + 16 + ((100 - v) / 100) * (rsiH - 20);
       ctx.save(); ctx.setLineDash([2, 3]); ctx.strokeStyle = '#3F5175';
       [70, 30].forEach(lv => { ctx.beginPath(); ctx.moveTo(0, rToY(lv)); ctx.lineTo(plotW, rToY(lv)); ctx.stroke(); ctx.fillStyle = '#EAECEF'; ctx.fillText(String(lv), plotW + 5, rToY(lv)); });
       ctx.restore();
       drawLine(d.rsi6, YELLOW, rToY, 1.2); drawLine(d.rsi14, MAGENTA, rToY, 1.2); drawLine(d.rsi24, CYAN, rToY, 1.2);
       ctx.fillStyle = YELLOW; ctx.fillText(`RSI(6/14/24): ${(d.rsi6[count-1]||0).toFixed(1)} / ${(d.rsi14[count-1]||0).toFixed(1)} / ${(d.rsi24[count-1]||0).toFixed(1)}`, 6, rsiTop + 8);
-
       ctx.restore();
     }
 
     function buildChartCards() {
-      const grid = document.getElementById('futuresChartsGrid');
-      grid.innerHTML = SCALPER_TFS.map(tf => `
+      document.getElementById('futuresChartsGrid').innerHTML = SCALPER_TFS.map(tf => `
         <div class="bg-hc-card border border-hc-border rounded-xl p-2.5 sm:p-3 shadow-lg">
           <div class="flex items-center justify-between mb-2 px-1">
             <div class="flex items-center gap-2">
@@ -979,8 +955,7 @@
 
     function renderAllCharts() {
       SCALPER_TFS.forEach(tf => {
-        const d = state.chartsData[tf];
-        const canvas = document.getElementById(`chartCanvas_${tf}`);
+        const d = state.chartsData[tf], canvas = document.getElementById(`chartCanvas_${tf}`);
         if (canvas && d) {
           renderChart(canvas, tf, d);
           const badge = document.getElementById(`tfRangeBadge_${tf}`);
@@ -995,8 +970,7 @@
 
     async function refreshAllData(force = false) {
       if (state.isRefreshing && !force) return;
-      state.isRefreshing = true;
-      connectLiveWS(state.symbol);
+      state.isRefreshing = true; connectLiveWS(state.symbol);
       try {
         await fetchTickerData(state.symbol);
         const res = await Promise.all(SCALPER_TFS.map(async tf => ({ tf, d: computeTfData(await fetchKlines(state.symbol, tf)) })));
@@ -1006,14 +980,14 @@
     }
 
     async function handleManualRefresh() {
-      const icon = document.getElementById('refreshIcon');
-      icon.classList.add('animate-spin');
-      await refreshAllData(true);
-      setTimeout(() => icon.classList.remove('animate-spin'), 450);
+      const icon = document.getElementById('refreshIcon'); icon.classList.add('animate-spin');
+      await refreshAllData(true); setTimeout(() => icon.classList.remove('animate-spin'), 450);
       showToast('Data diperbarui!', 'success');
     }
 
-    // POSITION CHECKER ENGINE (GASKAN CEK)
+    // =========================================================================
+    // DEEP AUDIT ENGINE (GEMINI AI 4-TF TELEMETRY ALA HARCRIPT)
+    // =========================================================================
     function closeAnalysisPanel() {
       state.analysisCancelled = true;
       if (state.activeAbortController) try { state.activeAbortController.abort(); } catch (e) {}
@@ -1023,50 +997,37 @@
     function copyReport() {
       if (!state.lastReportText) return;
       navigator.clipboard?.writeText(state.lastReportText);
-      showToast('Hasil Gaskan Cek berhasil disalin!', 'success');
+      showToast('Hasil Gaskan Cek disalin!', 'success');
     }
 
     function collectAuditPayload() {
-      const sym = state.symbol;
-      const last = state.ticker.lastPrice || 0;
-      const pos = getCurrentPos();
-      const flt = calcFloatingMetrics();
-      const tfStats = {};
+      const sym = state.symbol, unit = getCoinUnit(sym), pos = getCurrentDraft(), flt = calcFloatingMetrics(), tfStats = {};
       SCALPER_TFS.forEach(tf => {
-        const d = state.chartsData[tf];
-        if (!d?.candles?.length) return;
+        const d = state.chartsData[tf]; if (!d?.candles?.length) return;
         const n = d.candles.length - 1, c = d.candles[n];
         tfStats[tf] = {
-          close: c.close,
-          swingHigh: Math.max(...d.candles.map(x => x.high)),
-          swingLow: Math.min(...d.candles.map(x => x.low)),
-          ema7: d.ema7[n] ?? c.close,
-          ema25: d.ema25[n] ?? c.close,
-          ema99: d.ema99[n] ?? c.close,
-          vol: c.volume,
-          ma5: d.volMa5[n] ?? c.volume,
-          obv: d.obv[n],
-          obvEma10: d.obvEma10[n] ?? d.obv[n],
-          rsi6: d.rsi6[n] ?? 50,
-          rsi14: d.rsi14[n] ?? 50,
-          rsi24: d.rsi24[n] ?? 50
+          close: c.close, swingHigh: Math.max(...d.candles.map(x => x.high)), swingLow: Math.min(...d.candles.map(x => x.low)),
+          ema7: d.ema7[n] ?? c.close, ema25: d.ema25[n] ?? c.close, ema99: d.ema99[n] ?? c.close,
+          vol: c.volume, ma5: d.volMa5[n] ?? c.volume, ma10: d.volMa10[n] ?? c.volume,
+          obv: d.obv[n], obvEma10: d.obvEma10[n] ?? d.obv[n],
+          rsi6: d.rsi6[n] ?? 50, rsi14: d.rsi14[n] ?? 50, rsi24: d.rsi24[n] ?? 50
         };
       });
 
       const posText = flt
-        ? `POSISI AKTIF: ${sym} ${pos.dir} | Entry: ${pos.entry} | Last: ${formatPrice(last)} | Floating: ${flt.rawPct >= 0 ? '+' : ''}${flt.rawPct.toFixed(2)}% | Lev: ${flt.lev}x (ROE ${flt.roePct >= 0 ? '+' : ''}${flt.roePct.toFixed(1)}%)${flt.pnlUsdt !== null ? ` | Est PnL: $${flt.pnlUsdt.toFixed(2)}` : ''} | TP: ${pos.tp || 'Kosong'} | SL: ${pos.sl || 'Kosong'} | Catatan: ${pos.note || '-'}`
-        : `POSISI AKTIF: Belum diisi lengkap.`;
+        ? `POSISI AKTIF: ${sym} ${pos.dir} | Entry: ${pos.entry} | Size: ${flt.sizeCoin > 0 ? flt.sizeCoin + ' ' + unit : 'tidak diisi'} | Mark Price: ${formatPrice(flt.refPrice)} | Last Price: ${formatPrice(state.ticker.lastPrice)} | Floating: ${flt.rawPct >= 0 ? '+' : ''}${flt.rawPct.toFixed(2)}% | Lev: ${flt.lev}x (ROE ${flt.roePct >= 0 ? '+' : ''}${flt.roePct.toFixed(1)}%)${flt.pnlUsdt !== null ? ` | Unrealized PnL (Mark): ${flt.pnlUsdt >= 0 ? '+' : ''}$${flt.pnlUsdt.toFixed(2)}` : ''} | TP: ${pos.tp || 'Kosong'} | SL: ${pos.sl || 'Kosong'} | Catatan: ${pos.note || '-'}`
+        : `POSISI AKTIF: Belum diisi.`;
 
       const lines = [posText, `24H: Change ${state.ticker.priceChangePercent.toFixed(2)}% | High ${formatPrice(state.ticker.highPrice)} | Low ${formatPrice(state.ticker.lowPrice)}`];
       SCALPER_TFS.forEach(tf => {
         const s = tfStats[tf]; if (!s) return;
-        lines.push(`TF ${tf.toUpperCase()}: Close=${formatPrice(s.close)}, SwingH=${formatPrice(s.swingHigh)}, SwingL=${formatPrice(s.swingLow)}, EMA7=${formatPrice(s.ema7)}, EMA25=${formatPrice(s.ema25)}, EMA99=${formatPrice(s.ema99)}, VOL=${formatCompact(s.vol)} vs MA5=${formatCompact(s.ma5)}, OBV=${formatCompact(s.obv)} vs EMA10=${formatCompact(s.obvEma10)}, RSI=${s.rsi6.toFixed(1)}/${s.rsi14.toFixed(1)}/${s.rsi24.toFixed(1)}`);
+        lines.push(`TF ${tf.toUpperCase()} (172c): Close=${formatPrice(s.close)}, SwingH=${formatPrice(s.swingHigh)}, SwingL=${formatPrice(s.swingLow)}, EMA7=${formatPrice(s.ema7)}, EMA25=${formatPrice(s.ema25)}, EMA99=${formatPrice(s.ema99)}, VOL=${formatCompact(s.vol)} vs MA5=${formatCompact(s.ma5)} (MA10=${formatCompact(s.ma10)}), OBV=${formatCompact(s.obv)} vs EMA10=${formatCompact(s.obvEma10)}, RSI(6/14/24)=${s.rsi6.toFixed(1)}/${s.rsi14.toFixed(1)}/${s.rsi24.toFixed(1)}`);
       });
-      return { sym, last, pos, flt, tfStats, snapshotText: lines.join('\n') };
+      return { sym, unit, pos, flt, tfStats, snapshotText: lines.join('\n') };
     }
 
     function generateLocalPositionAudit(p) {
-      const s5 = p.tfStats['5m'] || {}, s15 = p.tfStats['15m'] || s5, s30 = p.tfStats['30m'] || s5, s1h = p.tfStats['1h'] || s5;
+      const s5 = p.tfStats['5m'] || {}, s15 = p.tfStats['15m'] || s5, s1h = p.tfStats['1h'] || s5;
       let bull = 0, bear = 0;
       SCALPER_TFS.forEach(tf => {
         const s = p.tfStats[tf]; if (!s) return;
@@ -1075,120 +1036,113 @@
         if (s.close > s.ema99) bull += 1; else bear += 1;
         if (s.obv >= s.obvEma10) bull += 1; else bear += 1;
       });
-      const isMarketBull = bull >= bear;
-      const isPosLong = p.flt.isLong;
-      const aligned = isPosLong === isMarketBull;
-      const verdict = aligned
-        ? (p.flt.rawPct > 0.6 ? 'HOLD / GESER SL KE BEP' : 'HOLD & PANTAU')
-        : (p.flt.rawPct < -1.5 ? 'PERTIMBANGKAN CUT LOSS / SWITCH' : 'GESER SL KETAT / SIAP HEDGE');
-
-      const newSl = isPosLong ? Math.min(s15.ema99, s15.swingLow * 0.996) : Math.max(s15.ema99, s15.swingHigh * 1.004);
-      const newTp = isPosLong ? Math.max(p.last * 1.012, s1h.swingHigh) : Math.min(p.last * 0.988, s1h.swingLow);
-      const switchSide = isMarketBull ? 'LONG' : 'SHORT';
-
+      const isMarketBull = bull >= bear, aligned = p.flt.isLong === isMarketBull;
+      const newSl = p.flt.isLong ? Math.min(s15.ema99, s15.swingLow * 0.996) : Math.max(s15.ema99, s15.swingHigh * 1.004);
+      const newTp = p.flt.isLong ? Math.max(p.flt.refPrice * 1.012, s1h.swingHigh) : Math.min(p.flt.refPrice * 0.988, s1h.swingLow);
       return {
-        verdict,
-        healthScore: aligned ? 78 : 38,
+        verdict: aligned ? (p.flt.rawPct > 0.6 ? 'HOLD / GESER SL KE BEP' : 'HOLD & PANTAU') : (p.flt.rawPct < -1.5 ? 'PERTIMBANGKAN CUT LOSS / SWITCH' : 'GESER SL KETAT / SIAP HEDGE'),
+        healthScore: aligned ? 76 : 38,
         trendStatus: isMarketBull ? 'BULLISH' : 'BEARISH',
-        ringkasan: aligned
-          ? `Struktur 4-TF saat ini masih mendukung posisi ${p.pos.dir} kamu. Pertahankan disiplin SL di area struktur aman.`
-          : `PERINGATAN: Tren dominan 4-TF berpotensi berlawanan (${isMarketBull ? 'BULLISH' : 'BEARISH'}) dengan posisi ${p.pos.dir} kamu. Jangan biarkan floating loss melebar tanpa proteksi.`,
+        ringkasan: aligned ? `Struktur 4-TF masih mendukung posisi ${p.pos.dir} kamu. Pertahankan disiplin SL.` : `Tren dominan 4-TF berlawanan (${isMarketBull ? 'BULLISH' : 'BEARISH'}) dengan posisi ${p.pos.dir} kamu.`,
         analisa4Tf: [
-          `TF 5M & 15M: Harga ${formatPrice(p.last)} vs EMA25(15M) ${formatPrice(s15.ema25)} & EMA99(15M) ${formatPrice(s15.ema99)}. RSI(6) 5M=${(s5.rsi6||50).toFixed(1)}, 15M=${(s15.rsi6||50).toFixed(1)}.`,
+          `TF 5M & 15M: Mark ${formatPrice(p.flt.refPrice)} vs EMA25(15M) ${formatPrice(s15.ema25)} & EMA99(15M) ${formatPrice(s15.ema99)}. RSI(6) 5M=${(s5.rsi6||50).toFixed(1)}, 15M=${(s15.rsi6||50).toFixed(1)}.`,
           `TF 30M & 1H: Bias utama ${isMarketBull ? 'Bullish' : 'Bearish'} (EMA99 1H di ${formatPrice(s1h.ema99)}). RSI(14) 1H=${(s1h.rsi14||50).toFixed(1)}.`,
-          `Volume & OBV: OBV 15M ${s15.obv >= s15.obvEma10 ? 'di atas' : 'di bawah'} EMA10 (sinyal tekanan ${s15.obv >= s15.obvEma10 ? 'beli' : 'jual'}).`
+          `Volume & OBV: OBV 15M ${s15.obv >= s15.obvEma10 ? 'di atas' : 'di bawah'} EMA10.`
         ],
-        rekomendasiSl: `${formatPrice(newSl)} (${isPosLong ? 'di bawah' : 'di atas'} struktur EMA99 / Swing 15M)`,
-        rekomendasiTp: `${formatPrice(newTp)} (area Swing / likuiditas terdekat TF 1H)`,
-        aksiKonkret: aligned
-          ? [`Pertahankan posisi ${p.pos.dir}.`, `Jika sudah profit di atas +0.5%, geser SL ke area Entry (BEP) di ${p.pos.entry}.`, `Ambil TP parsial mendekati ${formatPrice(newTp)}.`]
-          : [`Pasang SL ketat di ${formatPrice(newSl)} agar risiko terkunci.`, `Jika candle 15M close menembus SL tersebut, segera tutup posisi.`, `Alternatif jika konfirmasi ganti tren kuat: pertimbangkan order ${switchSide} di area retest EMA7/EMA25.`],
-        peringatan: aligned ? 'Tetap pantau volume breakout dan jangan pindahkan SL menjauh.' : 'Hindari average down agresif melawan arah EMA99 & OBV.'
+        rekomendasiSl: `${formatPrice(newSl)} (${p.flt.isLong ? 'di bawah' : 'di atas'} EMA99 / Swing 15M)`,
+        rekomendasiTp: `${formatPrice(newTp)} (area Swing / likuiditas 1H)`,
+        aksiKonkret: aligned ? [`Hold posisi ${p.pos.dir}.`, `Geser SL ke BEP (${p.pos.entry}) jika profit > +0.5%.`, `Ambil TP parsial di ${formatPrice(newTp)}.`] : [`Pasang SL ketat di ${formatPrice(newSl)}.`, `Siapkan cut loss jika close 15M menembus SL.`, `Pertimbangkan switch ke ${isMarketBull ? 'LONG' : 'SHORT'} di retest EMA7/25.`],
+        peringatan: 'Isi Gemini API Key di Pengaturan API untuk analisa mendalam AI seperti HarCript.'
       };
     }
 
-    async function callGeminiAudit(payload) {
-      const prompt = `Kamu adalah analis taktis Binance Futures untuk fitur "HarCheck (Gaskan Cek)".
-User sedang memiliki posisi floating dan meminta analisa apakah posisinya aman, harus HOLD, GESER SL/TP, CUT LOSS, atau SWITCH/OPEN POSISI LAWAN (Long/Short) berdasarkan 4 timeframe (5m, 15m, 30m, 1h • 172 candle).
+    async function callGeminiDeepAudit(payload) {
+      const prompt = `Kamu adalah analis kuantitatif Binance Futures untuk sistem "HarCheck v2.0 (Deep Position Audit)".
+User sedang memiliki posisi floating dan meminta analisa MENDALAM seperti HarCript apakah posisinya aman, harus HOLD, GESER SL/TP, CUT LOSS, atau SWITCH/OPEN POSISI LAWAN (Long/Short) berdasarkan 4 timeframe (5m, 15m, 30m, 1h • 172 candle).
 
-DATA POSISI & TELEMETRI 4-TF:
+DATA POSISI & TELEMETRI LENGKAP 4-TF:
 ${payload.snapshotText}
 
 Jawab HANYA dalam 1 objek JSON valid (tanpa teks tambahan di luar JSON, tanpa newline mentah di dalam string):
 {
   "verdict": "HOLD / GESER SL KE BEP / GESER SL & TP / TAKE PROFIT PARSIAL / CUT LOSS / SWITCH KE SHORT / SWITCH KE LONG",
-  "healthScore": angka bulat 10-95 (tingkat keamanan posisi user saat ini),
+  "healthScore": angka bulat 10-95,
   "trendStatus": "BULLISH" atau "BEARISH" atau "SIDEWAYS",
-  "ringkasan": "Kesimpulan langsung 2 kalimat bahasa Indonesia yang tegas dan mudah dipahami.",
+  "ringkasan": "Kesimpulan mendalam 2-3 kalimat bahasa Indonesia yang tegas dan spesifik terhadap posisi user.",
   "analisa4Tf": [
-    "Poin TF 5M & 15M (sebutkan angka EMA, RSI, Volume)",
-    "Poin TF 30M & 1H (sebutkan arah tren besar & level S/R)",
-    "Poin OBV & Risiko terhadap posisi user"
+    "TF 5M & 15M (sebutkan angka persis EMA7/25/99, Swing H/L, RSI 6/14/24, Volume vs MA5/MA10)",
+    "TF 30M & 1H (sebutkan arah tren besar, posisi harga terhadap EMA99, RSI 6/14/24, dan level S/R krusial)",
+    "Konfirmasi OBV vs EMA10 lintas timeframe & implikasi tekanan beli/jual terhadap entry user"
   ],
-  "rekomendasiSl": "Harga SL yang disarankan + alasan singkat",
-  "rekomendasiTp": "Harga TP yang disarankan + alasan singkat",
+  "rekomendasiSl": "Harga SL presisi + rumus/alasan struktur (anti fake-wick)",
+  "rekomendasiTp": "Harga TP1 & TP Final presisi + kluster EMA/Swing target",
   "aksiKonkret": [
-    "Langkah 1 (apa yang harus dilakukan sekarang juga)",
-    "Langkah 2 (skenario jika harga naik/turun atau apakah perlu pasang limit/market order lawan)",
-    "Langkah 3 (pengamanan modal / BEP)"
+    "Langkah 1: Apa yang harus dilakukan sekarang juga pada posisi yang sedang floating",
+    "Langkah 2: Skenario jika tren berbalik (apakah perlu pasang Limit/Market order lawan & di harga berapa)",
+    "Langkah 3: Manajemen risiko & aturan geser SL ke BEP"
   ],
-  "peringatan": "1 kalimat peringatan risiko utama"
+  "peringatan": "1 kalimat peringatan risiko utama yang paling krusial"
 }`;
 
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.geminiModel)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
       const controller = new AbortController();
       state.activeAbortController = controller;
-      const tid = setTimeout(() => controller.abort(), 60000);
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: controller.signal,
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.25, maxOutputTokens: 4096, responseMimeType: 'application/json' }
-        })
-      });
-      clearTimeout(tid);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = await res.json();
-      let raw = (json?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('\n').trim();
-      raw = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
-      const s = raw.indexOf('{'), e = raw.lastIndexOf('}');
-      if (s !== -1 && e !== -1) raw = raw.slice(s, e + 1);
-      return JSON.parse(raw);
+      const tid = setTimeout(() => controller.abort(), 90000);
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.geminiModel)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.25, maxOutputTokens: 8192, responseMimeType: 'application/json' }
+          })
+        });
+        clearTimeout(tid);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        let raw = (json?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('\n').trim();
+        raw = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+        const s = raw.indexOf('{'), e = raw.lastIndexOf('}');
+        if (s !== -1 && e !== -1) raw = raw.slice(s, e + 1);
+        return JSON.parse(raw);
+      } finally { clearTimeout(tid); state.activeAbortController = null; }
     }
 
     async function runGaskanCheck() {
       const p = collectAuditPayload();
       if (!p.flt) {
-        showToast('Isi Harga Entry posisi kamu terlebih dahulu!', 'warn');
+        showToast('Isi Harga Entry terlebih dahulu!', 'warn');
         document.getElementById('posEntry').focus();
         return;
       }
 
-      const btn = document.getElementById('btnGaskanCek');
-      const card = document.getElementById('aiAnalysisCard');
-      const body = document.getElementById('aiAnalysisBody');
-      const modelBadge = document.getElementById('aiModelUsedBadge');
-
-      btn.disabled = true;
-      btn.innerHTML = `<span class="animate-spin">⏳</span><span>MENGECEK POSISI...</span>`;
+      const btn = document.getElementById('btnGaskanCek'), card = document.getElementById('aiAnalysisCard'), body = document.getElementById('aiAnalysisBody'), modelBadge = document.getElementById('aiModelUsedBadge');
+      const startTime = Date.now();
+      btn.disabled = true; btn.innerHTML = `<span class="animate-spin">⏳</span><span>MENGANALISA...</span>`;
       card.classList.remove('hidden');
-      body.innerHTML = `<div class="py-6 text-center text-xs font-bold text-slate-300 animate-pulse">Membandingkan posisi ${p.pos.dir} @ ${p.pos.entry} dengan indikator 4-TF 172 candle...</div>`;
+
+      const renderLoading = (sec) => {
+        body.innerHTML = `<div class="py-7 text-center space-y-2"><div class="text-xs sm:text-sm font-extrabold text-white animate-pulse">Menyusun Analisa Mendalam 4-TF 172c untuk ${p.sym}... <span class="font-num text-hc-cyan">${sec}d</span></div><p class="text-[11px] text-slate-400">Model: ${state.geminiModel}</p></div>`;
+      };
+      renderLoading(0);
+      const tInt = setInterval(() => renderLoading(Math.floor((Date.now() - startTime) / 1000)), 1000);
 
       try {
-        let out, usedLabel = 'Local Quant Engine';
+        let out, usedLabel = 'Local Quant Engine', warnHtml = '';
         if (state.apiKey && state.apiKey.length > 10) {
           try {
-            out = await callGeminiAudit(p);
-            usedLabel = `${state.geminiModel} (AI Audit)`;
+            out = await callGeminiDeepAudit(p);
+            usedLabel = `${state.geminiModel} (Gemini Deep Audit)`;
           } catch (err) {
             out = generateLocalPositionAudit(p);
             usedLabel = `Local Fallback (${err.message})`;
+            warnHtml = `<div class="p-3 rounded-xl bg-hc-red/15 border border-hc-red text-xs text-red-200 font-bold">⚠️ Gemini API Gagal (${err.message}). Menampilkan analisa lokal sementara.</div>`;
           }
         } else {
           out = generateLocalPositionAudit(p);
           usedLabel = 'Local Quant Engine (API Key Kosong)';
+          warnHtml = `<div class="p-3 rounded-xl bg-hc-gold/15 border border-hc-gold/60 text-xs text-amber-200 flex flex-wrap items-center justify-between gap-2"><span>⚠️ <b>Gemini API Key belum diisi</b> — saat ini memakai kalkulasi cepat lokal.</span><button type="button" onclick="openSettingsModal()" class="px-2.5 py-1 rounded-lg bg-hc-gold text-black font-black text-[11px]">Isi API Key</button></div>`;
         }
 
         modelBadge.textContent = usedLabel;
@@ -1197,21 +1151,15 @@ Jawab HANYA dalam 1 objek JSON valid (tanpa teks tambahan di luar JSON, tanpa ne
         const isProfit = p.flt.rawPct >= 0;
 
         state.lastReportText = [
-          `🔍 HARCHECK AUDIT — ${p.sym} (${p.pos.dir} @ ${p.pos.entry})`,
-          `Floating: ${isProfit ? '+' : ''}${p.flt.rawPct.toFixed(2)}% | Last: ${formatPrice(p.last)}`,
-          `VONIS: ${out.verdict} (Keamanan: ${score}% | Tren 4-TF: ${out.trendStatus})`,
-          ``,
-          `Ringkasan: ${out.ringkasan}`,
-          `Rekomendasi SL: ${out.rekomendasiSl}`,
-          `Rekomendasi TP: ${out.rekomendasiTp}`,
-          ``,
-          `Aksi Konkret:`,
-          ...(out.aksiKonkret || []).map((a, i) => `${i + 1}. ${a}`),
-          ``,
-          `⚠️ ${out.peringatan}`
+          `🔍 HARCHECK v2.0 — ${p.sym} (${p.pos.dir} @ ${p.pos.entry})`,
+          `Size: ${p.flt.sizeCoin > 0 ? p.flt.sizeCoin + ' ' + p.unit : '-'} | Floating (Mark): ${isProfit ? '+' : ''}${p.flt.rawPct.toFixed(2)}%${p.flt.pnlUsdt !== null ? ` (${p.flt.pnlUsdt >= 0 ? '+' : ''}$${p.flt.pnlUsdt.toFixed(2)})` : ''}`,
+          `VONIS: ${out.verdict} (Skor Keamanan: ${score}% | Tren 4-TF: ${out.trendStatus})`,
+          ``, `Ringkasan: ${out.ringkasan}`, `Rekomendasi SL: ${out.rekomendasiSl}`, `Rekomendasi TP: ${out.rekomendasiTp}`, ``,
+          `Aksi Konkret:`, ...(out.aksiKonkret || []).map((a, i) => `${i + 1}. ${a}`), ``, `⚠️ ${out.peringatan}`
         ].join('\n');
 
         body.innerHTML = `
+          ${warnHtml}
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
             <div class="border-2 rounded-xl p-3.5 ${colorClass}">
               <span class="text-[10px] font-black uppercase tracking-wider opacity-80 block">VONIS TINDAKAN</span>
@@ -1221,14 +1169,12 @@ Jawab HANYA dalam 1 objek JSON valid (tanpa teks tambahan di luar JSON, tanpa ne
             <div class="bg-hc-bg border border-hc-border rounded-xl p-3.5">
               <span class="text-[10px] font-bold uppercase text-hc-sub block">SKOR KEAMANAN POSISI</span>
               <div class="font-num text-2xl font-black mt-0.5 ${score >= 68 ? 'text-hc-green' : score >= 45 ? 'text-hc-gold' : 'text-hc-red'}">${score}%</div>
-              <div class="w-full h-1.5 rounded-full bg-hc-elevated mt-2 overflow-hidden">
-                <div class="h-full ${score >= 68 ? 'bg-hc-green' : score >= 45 ? 'bg-hc-gold' : 'bg-hc-red'}" style="width:${score}%"></div>
-              </div>
+              <div class="w-full h-1.5 rounded-full bg-hc-elevated mt-2 overflow-hidden"><div class="h-full ${score >= 68 ? 'bg-hc-green' : score >= 45 ? 'bg-hc-gold' : 'bg-hc-red'}" style="width:${score}%"></div></div>
             </div>
             <div class="bg-hc-bg border border-hc-border rounded-xl p-3.5 flex flex-col justify-between gap-2">
               <div class="text-xs font-num">
                 <div><span class="text-hc-sub">Posisi:</span> <b class="text-white">${p.pos.dir} @ ${p.pos.entry}</b></div>
-                <div><span class="text-hc-sub">Floating:</span> <b class="${isProfit ? 'text-hc-green' : 'text-hc-red'}">${isProfit ? '+' : ''}${p.flt.rawPct.toFixed(2)}%</b></div>
+                <div><span class="text-hc-sub">PnL (Mark):</span> <b class="${isProfit ? 'text-hc-green' : 'text-hc-red'}">${p.flt.pnlUsdt !== null ? `${isProfit ? '+' : ''}$${p.flt.pnlUsdt.toFixed(2)}` : `${isProfit ? '+' : ''}${p.flt.rawPct.toFixed(2)}%`}</b></div>
               </div>
               <button type="button" onclick="copyReport()" class="w-full py-1.5 rounded-lg bg-hc-elevated hover:bg-hc-border border border-hc-border text-xs font-extrabold text-white">📋 Copy Hasil Cek</button>
             </div>
@@ -1236,7 +1182,6 @@ Jawab HANYA dalam 1 objek JSON valid (tanpa teks tambahan di luar JSON, tanpa ne
 
           <div class="bg-hc-bg border border-hc-border rounded-xl p-4 space-y-3.5 text-xs sm:text-[13px]">
             <p class="font-semibold text-white leading-relaxed">${out.ringkasan}</p>
-
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div class="p-3 rounded-lg bg-hc-red/10 border border-hc-red/40">
                 <span class="text-[10px] font-black text-hc-red uppercase block">REKOMENDASI SL</span>
@@ -1247,45 +1192,27 @@ Jawab HANYA dalam 1 objek JSON valid (tanpa teks tambahan di luar JSON, tanpa ne
                 <span class="font-num font-bold text-white">${out.rekomendasiTp}</span>
               </div>
             </div>
-
             <div>
-              <h4 class="text-[11px] font-black uppercase text-hc-cyan mb-1.5">Analisa 4 Timeframe</h4>
-              <ul class="space-y-1.5 text-slate-200">
-                ${(out.analisa4Tf || []).map(x => `<li class="pl-3 border-l-2 border-hc-cyan/60">- ${x}</li>`).join('')}
-              </ul>
+              <h4 class="text-[11px] font-black uppercase text-hc-cyan mb-1.5">Analisa Mendalam 4 Timeframe</h4>
+              <ul class="space-y-1.5 text-slate-200">${(out.analisa4Tf || []).map(x => `<li class="pl-3 border-l-2 border-hc-cyan/60">- ${x}</li>`).join('')}</ul>
             </div>
-
             <div>
               <h4 class="text-[11px] font-black uppercase text-hc-gold mb-1.5">Langkah Aksi Konkret</h4>
-              <ol class="space-y-1.5 text-slate-100 list-decimal list-inside">
-                ${(out.aksiKonkret || []).map(x => `<li class="font-medium">${x}</li>`).join('')}
-              </ol>
+              <ol class="space-y-1.5 text-slate-100 list-decimal list-inside">${(out.aksiKonkret || []).map(x => `<li class="font-medium">${x}</li>`).join('')}</ol>
             </div>
-
-            <div class="p-2.5 rounded-lg bg-hc-gold/10 border border-hc-gold/40 text-amber-200 font-semibold text-xs">
-              ⚠️ ${out.peringatan}
-            </div>
+            <div class="p-2.5 rounded-lg bg-hc-gold/10 border border-hc-gold/40 text-amber-200 font-semibold text-xs">⚠️ ${out.peringatan}</div>
           </div>
         `;
-      } catch (e) {
-        body.innerHTML = `<div class="p-3 rounded-xl bg-hc-red/15 border border-hc-red text-xs text-hc-red font-bold">Error: ${e.message}</div>`;
       } finally {
-        btn.disabled = false;
-        btn.innerHTML = `<span>🔍</span><span>GASKAN CEK</span>`;
+        clearInterval(tInt);
+        btn.disabled = false; btn.innerHTML = `<span>🔍</span><span>GASKAN CEK</span>`;
       }
     }
 
     // BOOTSTRAP
     window.addEventListener('resize', renderAllCharts);
     window.onload = async () => {
-      try {
-        const m = { name: 'HarCheck v1.0', short_name: 'HarCheck', start_url: '.', display: 'standalone', background_color: '#0B0E11', theme_color: '#0B0E11' };
-        const l = document.createElement('link'); l.rel = 'manifest'; l.href = URL.createObjectURL(new Blob([JSON.stringify(m)], { type: 'application/json' })); document.head.appendChild(l);
-      } catch (e) {}
-      renderPairPills();
-      loadPositionForm();
-      buildChartCards();
-      updateWibClock();
+      renderPairPills(); loadPositionForm(); buildChartCards(); updateWibClock();
       await refreshAllData(true);
       setInterval(() => refreshAllData(false), 6000);
       setInterval(updateWibClock, 1000);
