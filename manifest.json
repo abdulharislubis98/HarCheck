@@ -1,0 +1,25 @@
+{
+  "name": "HarCheck v2.1 — Position Checker",
+  "short_name": "HarCheck",
+  "description": "Binance Futures Position Checker & 4-TF 172c Technical Audit",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0E11",
+  "theme_color": "#0B0E11",
+  "icons": [
+    {
+      "src": "https://abdulharislubis98.github.io/HarCheck/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://abdulharislubis98.github.io/HarCheck/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

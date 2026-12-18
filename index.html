@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0B0E11" />
-  <title>HarCheck v2.0 — Position Checker 4-TF 172c</title>
+  <title>HarCheck v2.1 — Position Checker 4-TF 172c</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -70,7 +70,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
               <h1 class="text-sm sm:text-base font-black tracking-tight text-white truncate">HarCheck</h1>
-              <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-hc-cyan text-black">v2.0</span>
+              <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-hc-cyan text-black">v2.1</span>
             </div>
             <div class="flex items-center gap-1.5 text-[11px]">
               <span id="connDot" class="w-2 h-2 rounded-full bg-hc-green live-dot"></span>
@@ -148,7 +148,7 @@
         </button>
       </div>
 
-      <!-- DAFTAR POSISI TERSIMPAN (MULTI-POSISI PER KOIN DENGAN TOMBOL X) -->
+      <!-- DAFTAR POSISI TERSIMPAN -->
       <div id="savedPositionsWrap" class="space-y-1.5">
         <div class="flex items-center justify-between">
           <span class="text-[10px] font-bold uppercase tracking-wider text-hc-sub">Posisi Tersimpan (<span id="savedCountLabel">0</span>) — klik untuk cek, klik × untuk hapus</span>
@@ -159,7 +159,6 @@
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-1">
-        <!-- Direction -->
         <div>
           <label class="text-[10px] font-bold uppercase tracking-wider text-hc-sub block mb-1">Arah Posisi</label>
           <div class="grid grid-cols-2 gap-1 bg-hc-bg p-1 rounded-xl border border-hc-border">
@@ -168,38 +167,32 @@
           </div>
         </div>
 
-        <!-- Entry Price -->
         <div>
           <label for="posEntry" class="text-[10px] font-bold uppercase tracking-wider text-hc-sub block mb-1">Harga Entry *</label>
           <input id="posEntry" type="number" step="any" placeholder="cth: 2450.5" oninput="handlePositionInput()" class="w-full px-3 py-2 rounded-xl bg-hc-bg border border-hc-border text-xs font-num font-bold text-white focus:outline-none focus:border-hc-cyan" />
         </div>
 
-        <!-- Size in COINS (Not USDT!) -->
         <div>
           <label for="posSize" class="text-[10px] font-bold uppercase tracking-wider text-hc-gold block mb-1">Size (<span id="posSizeUnit">ETH</span>) *</label>
           <input id="posSize" type="number" step="any" placeholder="cth: 0.5" oninput="handlePositionInput()" class="w-full px-3 py-2 rounded-xl bg-hc-bg border border-hc-gold/60 text-xs font-num font-bold text-hc-gold focus:outline-none focus:border-hc-gold" />
         </div>
 
-        <!-- TP Price -->
         <div>
           <label for="posTp" class="text-[10px] font-bold uppercase tracking-wider text-hc-sub block mb-1">Target TP</label>
           <input id="posTp" type="number" step="any" placeholder="opsional" oninput="handlePositionInput()" class="w-full px-3 py-2 rounded-xl bg-hc-bg border border-hc-border text-xs font-num font-bold text-hc-green focus:outline-none focus:border-hc-green" />
         </div>
 
-        <!-- SL Price -->
         <div>
           <label for="posSl" class="text-[10px] font-bold uppercase tracking-wider text-hc-sub block mb-1">Stop Loss</label>
           <input id="posSl" type="number" step="any" placeholder="opsional" oninput="handlePositionInput()" class="w-full px-3 py-2 rounded-xl bg-hc-bg border border-hc-border text-xs font-num font-bold text-hc-red focus:outline-none focus:border-hc-red" />
         </div>
 
-        <!-- Leverage -->
         <div>
           <label for="posLev" class="text-[10px] font-bold uppercase tracking-wider text-hc-sub block mb-1">Leverage (x)</label>
           <input id="posLev" type="number" step="1" min="1" max="150" placeholder="cth: 10" oninput="handlePositionInput()" class="w-full px-3 py-2 rounded-xl bg-hc-bg border border-hc-border text-xs font-num font-bold text-white focus:outline-none focus:border-hc-cyan" />
         </div>
       </div>
 
-      <!-- Note + Action Buttons -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 pt-1">
         <input id="posNote" type="text" placeholder="Catatan opsional (misal: 'nyangkut dari pagi, takut kena liq')" oninput="handlePositionInput()" class="flex-1 px-3 py-2 rounded-xl bg-hc-bg border border-hc-border text-xs text-slate-200 focus:outline-none focus:border-hc-cyan" />
         <div class="flex items-center gap-2 shrink-0">
@@ -213,7 +206,7 @@
       </div>
     </section>
 
-    <!-- HASIL ANALISA POSISI (GASKAN CEK) -->
+    <!-- HASIL ANALISA POSISI -->
     <div id="aiAnalysisCard" class="hidden bg-hc-card border-2 border-hc-cyan/70 rounded-2xl p-3.5 sm:p-5 shadow-2xl space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-hc-border">
         <div class="flex flex-wrap items-center gap-2">
@@ -228,7 +221,7 @@
       <div id="aiAnalysisBody"></div>
     </div>
 
-    <!-- 2x2 Grid of 172-Candle HTML5 Charts -->
+    <!-- 2x2 Grid of 172-Candle Charts -->
     <div id="futuresChartsGrid" class="grid grid-cols-1 xl:grid-cols-2 gap-4"></div>
   </main>
 
@@ -254,7 +247,7 @@
             <button type="button" onclick="toggleApiKeyVisibility()" id="btnToggleKeyVis" class="text-[11px] font-bold text-hc-cyan hover:underline">Tampilkan</button>
           </div>
           <input id="inputApiKey" type="password" placeholder="AIzaSy..." class="w-full px-3 py-2.5 rounded-xl bg-hc-bg border border-hc-border text-xs font-num text-white focus:outline-none focus:border-hc-cyan" />
-          <p class="text-[11px] text-slate-400 mt-1">Wajib diisi agar Gaskan Cek melakukan analisa mendalam lewat Gemini AI (sama seperti HarCript).</p>
+          <p class="text-[11px] text-slate-400 mt-1">Wajib diisi agar Gaskan Cek melakukan analisa mendalam lewat Gemini AI.</p>
         </div>
 
         <div>
@@ -270,7 +263,7 @@
             <option value="gemini-3-flash-preview">gemini-3-flash-preview (Generasi Terbaru)</option>
             <option value="gemini-2.5-pro">gemini-2.5-pro (Analisa Mendalam)</option>
           </select>
-          <p id="modelStatusHint" class="text-[11px] text-slate-400 mt-1">Otomatis memfilter model non-teks &amp; fallback jika error 404/429.</p>
+          <p id="modelStatusHint" class="text-[11px] text-slate-400 mt-1">Otomatis auto-detect model aktif jika error 404.</p>
         </div>
       </div>
 
@@ -307,11 +300,9 @@
     let savedPairs = [...DEFAULT_PAIRS];
     try { const p = JSON.parse(safeGet('harcheck_pairs', 'null')); if (Array.isArray(p) && p.length) savedPairs = p; } catch (e) {}
 
-    // Draft form per coin
     let draftPositions = {};
     try { const p = JSON.parse(safeGet('harcheck_drafts', '{}')); if (p && typeof p === 'object') draftPositions = p; } catch (e) {}
 
-    // Saved positions LIST per coin: { ETHUSDT: [ {id, dir, entry, size, tp, sl, lev, note, savedAt}, ... ] }
     let savedPositionsMap = {};
     try { const p = JSON.parse(safeGet('harcheck_saved_list', '{}')); if (p && typeof p === 'object') savedPositionsMap = p; } catch (e) {}
 
@@ -386,9 +377,6 @@
       if (dot) dot.className = `w-2 h-2 rounded-full live-dot ${src === 'synthetic' ? 'bg-hc-gold' : 'bg-hc-green'}`;
     }
 
-    // =========================================================================
-    // FORM & SAVED POSITIONS MANAGEMENT (MARK PRICE + COIN SIZE)
-    // =========================================================================
     function loadPositionForm() {
       const p = getCurrentDraft();
       document.getElementById('posCoinBadge').textContent = state.symbol;
@@ -542,7 +530,6 @@
       }).join('');
     }
 
-    // EXACT BINANCE FUTURES PNL USING MARK PRICE & COIN SIZE
     function calcFloatingMetrics() {
       const p = getCurrentDraft();
       const entry = parseFloat(p.entry);
@@ -573,7 +560,6 @@
       el.className = `text-[11px] font-num font-black px-2 py-0.5 rounded border ${isProfit ? 'bg-hc-green/20 text-hc-green border-hc-green/50' : 'bg-hc-red/20 text-hc-red border-hc-red/50'}`;
     }
 
-    // PAIRS UI
     function renderPairPills() {
       const wrap = document.getElementById('pairPills'); if (!wrap) return;
       wrap.innerHTML = state.pairs.map(sym => {
@@ -643,7 +629,6 @@
       selectCoin(sym);
     }
 
-    // SETTINGS MODAL
     function openSettingsModal() {
       document.getElementById('inputApiKey').value = state.apiKey || '';
       const sel = document.getElementById('selectGeminiModel');
@@ -704,7 +689,6 @@
       }
     }
 
-    // MARKET DATA
     function updateWibClock() {
       const el = document.getElementById('hdrWibClock');
       if (el) el.textContent = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(new Date()).replace(/\./g, ':') + ' WIB';
@@ -806,7 +790,6 @@
       } catch (e) {}
     }
 
-    // INDICATORS & CHARTS
     function calcEMA(vals, p) {
       const out = new Array(vals.length).fill(null); if (vals.length < p) return out;
       let sum = 0; for (let i = 0; i < p; i++) sum += vals[i];
@@ -985,9 +968,6 @@
       showToast('Data diperbarui!', 'success');
     }
 
-    // =========================================================================
-    // DEEP AUDIT ENGINE (GEMINI AI 4-TF TELEMETRY ALA HARCRIPT)
-    // =========================================================================
     function closeAnalysisPanel() {
       state.analysisCancelled = true;
       if (state.activeAbortController) try { state.activeAbortController.abort(); } catch (e) {}
@@ -1036,77 +1016,140 @@
         if (s.close > s.ema99) bull += 1; else bear += 1;
         if (s.obv >= s.obvEma10) bull += 1; else bear += 1;
       });
-      const isMarketBull = bull >= bear, aligned = p.flt.isLong === isMarketBull;
-      const newSl = p.flt.isLong ? Math.min(s15.ema99, s15.swingLow * 0.996) : Math.max(s15.ema99, s15.swingHigh * 1.004);
-      const newTp = p.flt.isLong ? Math.max(p.flt.refPrice * 1.012, s1h.swingHigh) : Math.min(p.flt.refPrice * 0.988, s1h.swingLow);
+      const isMarketBull = bull >= bear;
+      const isPosLong = p.flt.isLong;
+      const aligned = isPosLong === isMarketBull;
+      const switchSide = isMarketBull ? 'LONG' : 'SHORT';
+      const strength = Math.abs(bull - bear);
+      const isStrongFlip = !aligned && strength >= 5;
+
+      const mark = p.flt.refPrice;
+      const newSl = isPosLong ? Math.min(s15.ema99, s15.swingLow * 0.996) : Math.max(s15.ema99, s15.swingHigh * 1.004);
+      const newTp = isPosLong ? Math.max(mark * 1.012, s1h.swingHigh) : Math.min(mark * 0.988, s1h.swingLow);
+
+      const nearSwitchPrice = mark;
+      const safeSwitchPrice = isMarketBull
+        ? Math.max(s15.ema25, s15.ema99, mark * 1.004)
+        : Math.min(s15.ema25, s15.ema99, mark * 0.996);
+
+      const aksiKonkret = aligned
+        ? [
+            `Pertahankan posisi ${p.pos.dir} dan pasang SL ketat di ${formatPrice(newSl)}.`,
+            `Ambil TP parsial di area ${formatPrice(newTp)}.`,
+            `Jika profit sudah menyentuh +0.5% dari entry (${p.pos.entry}), segera geser SL ke BEP di ${p.pos.entry}.`
+          ]
+        : isStrongFlip
+          ? [
+              `Pasang SL ketat di ${formatPrice(newSl)} untuk membatasi floating loss ${p.pos.dir}.`,
+              `Tren 4-TF terkonfirmasi berbalik menjadi ${switchSide} (Mark ${formatPrice(mark)}).`,
+              `Segera pasang ${switchSide} di harga dekat ${formatPrice(nearSwitchPrice)} (Market/Limit) agar floating loss ${p.pos.dir} tidak makin melebar.`
+            ]
+          : [
+              `Pasang SL ketat di ${formatPrice(newSl)}.`,
+              `Tren belum sepenuhnya terkonfirmasi berbalik; jika candle 15M close menembus ${formatPrice(newSl)}, segera tutup posisi ${p.pos.dir}.`,
+              `Untuk jaga-jaga, pasang order ${switchSide} di harga ${formatPrice(safeSwitchPrice)}.`
+            ];
+
       return {
-        verdict: aligned ? (p.flt.rawPct > 0.6 ? 'HOLD / GESER SL KE BEP' : 'HOLD & PANTAU') : (p.flt.rawPct < -1.5 ? 'PERTIMBANGKAN CUT LOSS / SWITCH' : 'GESER SL KETAT / SIAP HEDGE'),
-        healthScore: aligned ? 76 : 38,
+        verdict: aligned
+          ? (p.flt.rawPct > 0.6 ? 'HOLD / GESER SL KE BEP' : 'HOLD & PANTAU')
+          : isStrongFlip ? `CUT LOSS / SWITCH KE ${switchSide}` : 'GESER SL KETAT / SIAP HEDGE',
+        healthScore: aligned ? 76 : (isStrongFlip ? 28 : 42),
         trendStatus: isMarketBull ? 'BULLISH' : 'BEARISH',
-        ringkasan: aligned ? `Struktur 4-TF masih mendukung posisi ${p.pos.dir} kamu. Pertahankan disiplin SL.` : `Tren dominan 4-TF berlawanan (${isMarketBull ? 'BULLISH' : 'BEARISH'}) dengan posisi ${p.pos.dir} kamu.`,
+        ringkasan: aligned
+          ? `Struktur 4-TF masih mendukung posisi ${p.pos.dir} kamu. Pertahankan disiplin SL di ${formatPrice(newSl)}.`
+          : isStrongFlip
+            ? `Tren 4-TF kuat berbalik menjadi ${isMarketBull ? 'BULLISH' : 'BEARISH'} (berlawanan dengan ${p.pos.dir} kamu). Disarankan segera kunci risiko dan switch di harga dekat ${formatPrice(nearSwitchPrice)}.`
+            : `Tren 4-TF mulai melemah melawan ${p.pos.dir} kamu. Pasang SL ketat di ${formatPrice(newSl)} dan siapkan order jaga-jaga di ${formatPrice(safeSwitchPrice)}.`,
         analisa4Tf: [
-          `TF 5M & 15M: Mark ${formatPrice(p.flt.refPrice)} vs EMA25(15M) ${formatPrice(s15.ema25)} & EMA99(15M) ${formatPrice(s15.ema99)}. RSI(6) 5M=${(s5.rsi6||50).toFixed(1)}, 15M=${(s15.rsi6||50).toFixed(1)}.`,
+          `TF 5M & 15M: Mark ${formatPrice(mark)} vs EMA25(15M) ${formatPrice(s15.ema25)} & EMA99(15M) ${formatPrice(s15.ema99)}. RSI(6) 5M=${(s5.rsi6||50).toFixed(1)}, 15M=${(s15.rsi6||50).toFixed(1)}.`,
           `TF 30M & 1H: Bias utama ${isMarketBull ? 'Bullish' : 'Bearish'} (EMA99 1H di ${formatPrice(s1h.ema99)}). RSI(14) 1H=${(s1h.rsi14||50).toFixed(1)}.`,
           `Volume & OBV: OBV 15M ${s15.obv >= s15.obvEma10 ? 'di atas' : 'di bawah'} EMA10.`
         ],
-        rekomendasiSl: `${formatPrice(newSl)} (${p.flt.isLong ? 'di bawah' : 'di atas'} EMA99 / Swing 15M)`,
+        rekomendasiSl: `${formatPrice(newSl)} (${isPosLong ? 'di bawah' : 'di atas'} EMA99 / Swing 15M)`,
         rekomendasiTp: `${formatPrice(newTp)} (area Swing / likuiditas 1H)`,
-        aksiKonkret: aligned ? [`Hold posisi ${p.pos.dir}.`, `Geser SL ke BEP (${p.pos.entry}) jika profit > +0.5%.`, `Ambil TP parsial di ${formatPrice(newTp)}.`] : [`Pasang SL ketat di ${formatPrice(newSl)}.`, `Siapkan cut loss jika close 15M menembus SL.`, `Pertimbangkan switch ke ${isMarketBull ? 'LONG' : 'SHORT'} di retest EMA7/25.`],
-        peringatan: 'Isi Gemini API Key di Pengaturan API untuk analisa mendalam AI seperti HarCript.'
+        aksiKonkret,
+        peringatan: 'Klik Pengaturan API → Cek & Muat Model Aktif lalu Simpan agar Gemini AI berjalan normal (menghindari HTTP 404).'
       };
     }
 
     async function callGeminiDeepAudit(payload) {
-      const prompt = `Kamu adalah analis kuantitatif Binance Futures untuk sistem "HarCheck v2.0 (Deep Position Audit)".
-User sedang memiliki posisi floating dan meminta analisa MENDALAM seperti HarCript apakah posisinya aman, harus HOLD, GESER SL/TP, CUT LOSS, atau SWITCH/OPEN POSISI LAWAN (Long/Short) berdasarkan 4 timeframe (5m, 15m, 30m, 1h • 172 candle).
+      const prompt = `Kamu adalah analis kuantitatif Binance Futures untuk sistem "HarCheck v2.1 (Deep Position Audit)".
+User sedang memiliki posisi floating dan meminta analisa MENDALAM seperti HarCript berdasarkan 4 timeframe (5m, 15m, 30m, 1h • 172 candle).
+
+ATURAN WAJIB UNTUK "aksiKonkret":
+- DILARANG menulis instruksi abstrak seperti "retest EMA7/25", "tunggu konfirmasi", atau "di area support" TANPA ANGKA HARGA PASTI.
+- WAJIB tulis angka harga eksak di setiap langkah.
+- Jika kamu YAKIN tren sudah berubah arah berlawanan dengan posisi user: langsung instruksikan pasang order lawan (LONG/SHORT) di harga DEKAT harga Mark saat ini (tanpa menunggu turun/naik jauh agar floating loss tidak makin melebar).
+- Jika tren BELUM yakin berubah: instruksikan pasang order lawan di harga yang lebih jauh sebagai jaga-jaga.
+- Contoh format ideal:
+  1. "Pasang SL ketat di 1420.50."
+  2. "Tren 4-TF terkonfirmasi berubah menjadi SHORT."
+  3. "Segera pasang SHORT di harga dekat 1431.80 (Market/Limit) agar floating loss LONG tidak melebar."
 
 DATA POSISI & TELEMETRI LENGKAP 4-TF:
 ${payload.snapshotText}
 
-Jawab HANYA dalam 1 objek JSON valid (tanpa teks tambahan di luar JSON, tanpa newline mentah di dalam string):
+Jawab HANYA dalam 1 objek JSON valid (tanpa teks tambahan di luar JSON):
 {
   "verdict": "HOLD / GESER SL KE BEP / GESER SL & TP / TAKE PROFIT PARSIAL / CUT LOSS / SWITCH KE SHORT / SWITCH KE LONG",
   "healthScore": angka bulat 10-95,
   "trendStatus": "BULLISH" atau "BEARISH" atau "SIDEWAYS",
-  "ringkasan": "Kesimpulan mendalam 2-3 kalimat bahasa Indonesia yang tegas dan spesifik terhadap posisi user.",
+  "ringkasan": "Kesimpulan tegas 2-3 kalimat bahasa Indonesia.",
   "analisa4Tf": [
-    "TF 5M & 15M (sebutkan angka persis EMA7/25/99, Swing H/L, RSI 6/14/24, Volume vs MA5/MA10)",
-    "TF 30M & 1H (sebutkan arah tren besar, posisi harga terhadap EMA99, RSI 6/14/24, dan level S/R krusial)",
-    "Konfirmasi OBV vs EMA10 lintas timeframe & implikasi tekanan beli/jual terhadap entry user"
+    "TF 5M & 15M (sebutkan angka persis EMA7/25/99, Swing H/L, RSI 6/14/24, Volume)",
+    "TF 30M & 1H (sebutkan arah tren besar, posisi harga terhadap EMA99, RSI 6/14/24)",
+    "Konfirmasi OBV vs EMA10 lintas timeframe & implikasi terhadap posisi user"
   ],
-  "rekomendasiSl": "Harga SL presisi + rumus/alasan struktur (anti fake-wick)",
-  "rekomendasiTp": "Harga TP1 & TP Final presisi + kluster EMA/Swing target",
+  "rekomendasiSl": "Harga SL eksak + alasan singkat",
+  "rekomendasiTp": "Harga TP eksak + alasan singkat",
   "aksiKonkret": [
-    "Langkah 1: Apa yang harus dilakukan sekarang juga pada posisi yang sedang floating",
-    "Langkah 2: Skenario jika tren berbalik (apakah perlu pasang Limit/Market order lawan & di harga berapa)",
-    "Langkah 3: Manajemen risiko & aturan geser SL ke BEP"
+    "Langkah 1 dengan ANGKA HARGA EKSAK (SL ketat)",
+    "Langkah 2 dengan status tren jelas (berubah atau belum)",
+    "Langkah 3 dengan ANGKA HARGA EKSAK pasang order lawan (dekat jika sudah yakin berubah, jauh jika jaga-jaga)"
   ],
-  "peringatan": "1 kalimat peringatan risiko utama yang paling krusial"
+  "peringatan": "1 kalimat peringatan risiko utama"
 }`;
 
-      const controller = new AbortController();
-      state.activeAbortController = controller;
-      const tid = setTimeout(() => controller.abort(), 90000);
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.geminiModel)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+      const tryCall = async (modelId) => {
+        const controller = new AbortController();
+        state.activeAbortController = controller;
+        const tid = setTimeout(() => controller.abort(), 90000);
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: controller.signal,
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { temperature: 0.2, maxOutputTokens: 8192, responseMimeType: 'application/json' }
+            })
+          });
+          clearTimeout(tid);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const json = await res.json();
+          let raw = (json?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('\n').trim();
+          raw = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+          const s = raw.indexOf('{'), e = raw.lastIndexOf('}');
+          if (s !== -1 && e !== -1) raw = raw.slice(s, e + 1);
+          return JSON.parse(raw);
+        } finally { clearTimeout(tid); state.activeAbortController = null; }
+      };
+
       try {
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: controller.signal,
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { temperature: 0.25, maxOutputTokens: 8192, responseMimeType: 'application/json' }
-          })
-        });
-        clearTimeout(tid);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = await res.json();
-        let raw = (json?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('\n').trim();
-        raw = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
-        const s = raw.indexOf('{'), e = raw.lastIndexOf('}');
-        if (s !== -1 && e !== -1) raw = raw.slice(s, e + 1);
-        return JSON.parse(raw);
-      } finally { clearTimeout(tid); state.activeAbortController = null; }
+        return await tryCall(state.geminiModel);
+      } catch (err) {
+        if (String(err.message).includes('404')) {
+          const models = await discoverActiveGeminiModels(state.apiKey);
+          if (models.length) {
+            state.geminiModel = models[0].id;
+            safeSet('harcheck_gemini_model', state.geminiModel);
+            return await tryCall(state.geminiModel);
+          }
+        }
+        throw err;
+      }
     }
 
     async function runGaskanCheck() {
@@ -1151,7 +1194,7 @@ Jawab HANYA dalam 1 objek JSON valid (tanpa teks tambahan di luar JSON, tanpa ne
         const isProfit = p.flt.rawPct >= 0;
 
         state.lastReportText = [
-          `🔍 HARCHECK v2.0 — ${p.sym} (${p.pos.dir} @ ${p.pos.entry})`,
+          `🔍 HARCHECK v2.1 — ${p.sym} (${p.pos.dir} @ ${p.pos.entry})`,
           `Size: ${p.flt.sizeCoin > 0 ? p.flt.sizeCoin + ' ' + p.unit : '-'} | Floating (Mark): ${isProfit ? '+' : ''}${p.flt.rawPct.toFixed(2)}%${p.flt.pnlUsdt !== null ? ` (${p.flt.pnlUsdt >= 0 ? '+' : ''}$${p.flt.pnlUsdt.toFixed(2)})` : ''}`,
           `VONIS: ${out.verdict} (Skor Keamanan: ${score}% | Tren 4-TF: ${out.trendStatus})`,
           ``, `Ringkasan: ${out.ringkasan}`, `Rekomendasi SL: ${out.rekomendasiSl}`, `Rekomendasi TP: ${out.rekomendasiTp}`, ``,
@@ -1209,7 +1252,6 @@ Jawab HANYA dalam 1 objek JSON valid (tanpa teks tambahan di luar JSON, tanpa ne
       }
     }
 
-    // BOOTSTRAP
     window.addEventListener('resize', renderAllCharts);
     window.onload = async () => {
       renderPairPills(); loadPositionForm(); buildChartCards(); updateWibClock();
